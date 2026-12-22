@@ -1,0 +1,5430 @@
+
+<!DOCTYPE html>
+<html lang="tg">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<meta name="theme-color" content="#080e1c">
+
+<title>WOLF Store | WOLF TECH</title>
+
+<style>
+
+/* =================================
+   1. ТАНЗИМОТИ АСОСӢ
+================================= */
+
+:root {
+  --bg: #080e1c;
+  --surface: #111c30;
+  --surface2: #172338;
+  --primary: #22d3ee;
+  --light: #67e8f9;
+  --text: #f1f5f9;
+  --muted: #94a3b8;
+  --border: #263449;
+  --danger: #fb7185;
+  --success: #4ade80;
+  --warning: #fbbf24;
+  --blue: #60a5fa;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 95px;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: Arial, sans-serif;
+  min-height: 100vh;
+  color-scheme: dark;
+}
+
+button, input, select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+}
+
+button:disabled {
+  opacity: .45;
+  cursor: not-allowed;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 3px;
+}
+
+h1, h2, h3, p {
+  overflow-wrap: anywhere;
+}
+
+.primary,
+.secondary,
+.danger {
+  padding: 13px 16px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: bold;
+  line-height: 1.4;
+}
+
+.primary {
+  background: var(--primary);
+  color: #083344;
+}
+
+.secondary {
+  background: var(--surface2);
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+
+.danger {
+  background: #fb718512;
+  color: var(--danger);
+  border: 1px solid #fb718555;
+}
+
+.full {
+  width: 100%;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.small {
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.notice {
+  background: #fbbf2410;
+  border: 1px solid #fbbf2440;
+  color: var(--warning);
+  padding: 13px;
+  border-radius: 12px;
+  font-size: 12px;
+  line-height: 1.7;
+  margin-bottom: 18px;
+}
+
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 20px;
+  border-radius: 17px;
+  margin-bottom: 17px;
+}
+
+.panel h2 {
+  font-size: 18px;
+  margin-bottom: 17px;
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 17px;
+}
+
+.section-header h2 {
+  font-size: 22px;
+}
+
+/* =================================
+   2. САРЛАВҲА
+================================= */
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: #080e1cf5;
+  backdrop-filter: blur(15px);
+  border-bottom: 1px solid var(--border);
+}
+
+.header-inner {
+  max-width: 1250px;
+  margin: auto;
+  padding: 14px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: transparent;
+  text-align: left;
+}
+
+.logo svg {
+  width: 45px;
+  height: 45px;
+  flex-shrink: 0;
+  filter: drop-shadow(
+    0 0 10px #22d3ee40
+  );
+}
+
+.logo-text {
+  color: var(--primary);
+  font-size: 22px;
+  font-weight: 900;
+}
+
+.logo-sub {
+  color: var(--muted);
+  font-size: 9px;
+  margin-top: 5px;
+  letter-spacing: 1px;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.icon-btn {
+  width: 40px;
+  height: 40px;
+  position: relative;
+  flex-shrink: 0;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  border-radius: 10px;
+  font-size: 21px;
+}
+
+.counter {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  min-width: 17px;
+  border-radius: 20px;
+  background: var(--primary);
+  color: var(--bg);
+  padding: 3px 5px;
+  font-size: 10px;
+  font-weight: bold;
+}
+
+.currency {
+  padding: 9px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+/* =================================
+   3. ҲОЛАТИ СЕРВЕР
+================================= */
+
+.server-status {
+  max-width: 1250px;
+  margin: 0 auto;
+  padding: 10px 20px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  background: var(--warning);
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.server-status.online .status-dot {
+  background: var(--success);
+}
+
+.server-status.offline .status-dot {
+  background: var(--danger);
+}
+
+/* =================================
+   4. МЕНЮ
+================================= */
+
+dialog {
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+
+dialog::backdrop {
+  background: #000b;
+}
+
+.side-menu {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  right: 0;
+  left: auto;
+  margin: 0;
+  width: min(310px, 92vw);
+  height: 100%;
+  max-height: 100%;
+  padding: 22px;
+}
+
+.menu-link {
+  display: block;
+  width: 100%;
+  padding: 15px;
+  margin: 9px 0;
+  border-radius: 11px;
+  background: var(--surface2);
+  color: var(--text);
+  text-align: left;
+  font-size: 14px;
+}
+
+.menu-link:hover {
+  color: var(--primary);
+}
+
+/* =================================
+   5. ҚИСМИ АСОСӢ
+================================= */
+
+main {
+  max-width: 1250px;
+  margin: auto;
+  padding: 20px;
+}
+
+.page {
+  animation: appear .25s ease;
+}
+
+/* =================================
+   6. БАННЕРҲО
+================================= */
+
+.banner {
+  overflow: hidden;
+  border: 1px solid #155e75;
+  border-radius: 22px;
+}
+
+.slide {
+  display: none;
+  min-height: 260px;
+  position: relative;
+  padding: 30px 25px;
+  overflow: hidden;
+}
+
+.slide.active {
+  display: flex;
+  align-items: center;
+  animation: appear .3s ease;
+}
+
+.slide-one {
+  background: linear-gradient(
+    135deg,#083344,#172554,#111827
+  );
+}
+
+.slide-two {
+  background: linear-gradient(
+    135deg,#431407,#78350f,#111827
+  );
+}
+
+.slide-three {
+  background: linear-gradient(
+    135deg,#2e1065,#312e81,#111827
+  );
+}
+
+.slide-content {
+  max-width: 75%;
+  position: relative;
+  z-index: 2;
+}
+
+.slide h1,
+.slide h2 {
+  font-size: clamp(24px,4vw,40px);
+  margin: 15px 0;
+  line-height: 1.2;
+}
+
+.slide p {
+  color: #cbd5e1;
+  font-size: 13px;
+  line-height: 1.7;
+  margin-bottom: 18px;
+}
+
+.tag {
+  display: inline-block;
+  padding: 7px 10px;
+  border-radius: 7px;
+  background: #ffffff15;
+  color: var(--light);
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+.banner-icon {
+  position: absolute;
+  top: 50%;
+  right: 4%;
+  font-size: clamp(55px,12vw,145px);
+  transform: translateY(-50%);
+  filter: drop-shadow(0 0 25px #22d3ee55);
+}
+
+.banner-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 13px 0 20px;
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 20px;
+  background: #475569;
+}
+
+.dot.active {
+  width: 28px;
+  background: var(--primary);
+}
+
+.pause-btn {
+  background: transparent;
+  color: var(--muted);
+  padding: 5px 8px;
+}
+
+/* =================================
+   7. БАРТАРИҲО
+================================= */
+
+.features {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 10px;
+  margin-bottom: 25px;
+}
+
+.feature {
+  padding: 16px 6px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  text-align: center;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.feature span {
+  display: block;
+  font-size: 27px;
+  margin-bottom: 6px;
+}
+
+/* =================================
+   8. ҶУСТУҶӮ ВА ФИЛТР
+================================= */
+
+.search-box {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 15px;
+}
+
+.input {
+  width: 100%;
+  min-width: 0;
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 16px;
+}
+
+.input:focus {
+  border-color: var(--primary);
+}
+
+.search-box .input {
+  background: var(--surface);
+}
+
+.input.valid {
+  border-color: var(--success);
+}
+
+.input.invalid {
+  border-color: var(--danger);
+}
+
+.categories {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 3px 2px 12px;
+  margin-bottom: 10px;
+}
+
+.category {
+  flex-shrink: 0;
+  padding: 10px 15px;
+  border-radius: 20px;
+  background: var(--surface);
+  color: var(--muted);
+  border: 1px solid var(--border);
+  font-size: 13px;
+}
+
+.category.active {
+  background: #164e63;
+  color: var(--light);
+  border-color: var(--primary);
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 13px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  margin-bottom: 20px;
+}
+
+.filters select {
+  flex: 1;
+  min-width: 140px;
+  padding: 11px;
+  background: var(--surface2);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  font-size: 13px;
+}
+
+.favorite-filter.active {
+  color: var(--danger);
+  border-color: var(--danger);
+}
+
+/* =================================
+   9. ҲИСОБКУНАКҲО
+================================= */
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 10px;
+  margin-bottom: 22px;
+}
+
+.stat {
+  min-width: 0;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 15px 7px;
+  text-align: center;
+}
+
+.stat strong {
+  display: block;
+  color: var(--primary);
+  font-size: 25px;
+  margin-bottom: 6px;
+}
+
+.stat span {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.order-stats {
+  grid-template-columns: repeat(5,1fr);
+}
+
+/* =================================
+   10. КАТАЛОГ
+================================= */
+
+.games {
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  gap: 16px;
+}
+
+.game-card {
+  overflow: hidden;
+  min-width: 0;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 17px;
+  animation: appear .3s ease;
+}
+
+.game-card:hover {
+  border-color: var(--primary);
+}
+
+.game-cover {
+  height: 150px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  position: relative;
+}
+
+.game-cover::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    125deg,
+    transparent 0px,
+    transparent 25px,
+    #ffffff0a 25px,
+    #ffffff0a 27px
+  );
+}
+
+.cover-symbol {
+  position: relative;
+  font-size: 55px;
+}
+
+.cover-name {
+  position: absolute;
+  bottom: 10px;
+  left: 5px;
+  right: 5px;
+  text-align: center;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.game-badge {
+  position: absolute;
+  top: 10px;
+  left: 9px;
+  padding: 5px 8px;
+  border-radius: 6px;
+  background: #080e1cbb;
+  font-size: 10px;
+}
+
+.favorite-btn {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid #ffffff30;
+  background: #080e1ccc;
+  color: white;
+  font-size: 23px;
+}
+
+.favorite-btn.active {
+  color: var(--danger);
+  border-color: var(--danger);
+}
+
+.game-info {
+  padding: 15px;
+}
+
+.game-info h3 {
+  min-height: 43px;
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+.game-info p {
+  color: var(--muted);
+  font-size: 12px;
+  margin: 8px 0;
+}
+
+.game-category {
+  display: inline-block;
+  padding: 5px 8px;
+  margin-bottom: 12px;
+  background: var(--surface2);
+  border-radius: 6px;
+  color: #cbd5e1;
+  font-size: 10px;
+}
+
+.price {
+  color: var(--primary);
+  font-size: 20px;
+  font-weight: bold;
+  margin: 8px 0 12px;
+}
+
+.empty {
+  padding: 35px 15px;
+  text-align: center;
+  border: 1px dashed var(--border);
+  border-radius: 15px;
+  background: var(--surface);
+  color: var(--muted);
+  line-height: 1.8;
+}
+
+.empty button {
+  margin-top: 15px;
+}
+
+/* =================================
+   11. САҲИФАИ ХАРИД
+================================= */
+
+.checkout-hero {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  min-height: 150px;
+  padding: 23px;
+  margin: 18px 0;
+  border-radius: 20px;
+}
+
+.checkout-icon {
+  width: 90px;
+  height: 90px;
+  background: #080e1c55;
+  border-radius: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 48px;
+}
+
+.checkout-hero h1 {
+  margin: 9px 0;
+  font-size: 27px;
+}
+
+.checkout-layout {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) 340px;
+  align-items: start;
+  gap: 17px;
+}
+
+.summary-panel {
+  position: sticky;
+  top: 110px;
+}
+
+.field {
+  margin-bottom: 17px;
+}
+
+.field label {
+  display: block;
+  font-size: 13px;
+  margin-bottom: 9px;
+}
+
+.field-status {
+  min-height: 18px;
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: 8px;
+  line-height: 1.5;
+}
+
+.packages {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 10px;
+}
+
+.package {
+  position: relative;
+  min-width: 0;
+  background: var(--surface2);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 15px 6px;
+  text-align: center;
+  line-height: 1.6;
+}
+
+.package.selected {
+  border-color: var(--primary);
+  background: #164e6355;
+  box-shadow: 0 0 0 1px var(--primary);
+}
+
+.package-icon {
+  display: block;
+  font-size: 29px;
+}
+
+.package-amount {
+  display: block;
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.package-price {
+  color: var(--primary);
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 0;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.summary-row span:first-child {
+  color: var(--muted);
+}
+
+.summary-row strong {
+  min-width: 0;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+hr {
+  border: 0;
+  border-top: 1px solid var(--border);
+  margin: 13px 0;
+}
+
+.total {
+  color: var(--primary);
+  font-size: 25px;
+  font-weight: bold;
+}
+
+.agreement {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  margin: 17px 0;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.agreement input {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  accent-color: var(--primary);
+}
+
+/* =================================
+   12. ПРОФИЛ ВА AUTH
+================================= */
+
+.auth-wrapper {
+  max-width: 460px;
+  margin: 15px auto;
+}
+
+.auth-heading {
+  text-align: center;
+  padding: 15px 0 24px;
+}
+
+.auth-heading .avatar {
+  width: 75px;
+  height: 75px;
+  border: 1px solid var(--primary);
+  border-radius: 22px;
+  background: #164e63;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 40px;
+  margin: 0 auto 17px;
+}
+
+.auth-heading h1 {
+  font-size: 25px;
+  margin-bottom: 10px;
+}
+
+.auth-tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.auth-tabs button {
+  flex: 1;
+}
+
+.auth-tabs .active {
+  background: #164e63;
+  color: var(--primary);
+  border-color: var(--primary);
+}
+
+.auth-message {
+  font-size: 13px;
+  line-height: 1.7;
+  padding: 10px 0;
+  overflow-wrap: anywhere;
+}
+
+.password-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* =================================
+   13. ФАРМОИШҲО
+================================= */
+
+.orders-heading {
+  padding: 24px;
+  background: linear-gradient(
+    135deg,#083344,#172554
+  );
+  border-radius: 20px;
+  border: 1px solid #155e75;
+  margin-bottom: 20px;
+}
+
+.orders-heading h1 {
+  margin: 10px 0;
+  font-size: 26px;
+}
+
+.orders-list {
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: 14px;
+}
+
+.order-card {
+  min-width: 0;
+  padding: 17px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+}
+
+.order-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.order-icon {
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--surface2);
+  border-radius: 11px;
+  font-size: 27px;
+  flex-shrink: 0;
+}
+
+.order-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.order-info h3 {
+  font-size: 16px;
+  margin-bottom: 6px;
+}
+
+.order-code {
+  color: var(--muted);
+  font-size: 11px;
+  overflow-wrap: anywhere;
+  margin-bottom: 10px;
+}
+
+.order-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.order-actions button {
+  flex: 1;
+  font-size: 12px;
+}
+
+.status-badge {
+  display: inline-block;
+  font-size: 11px;
+  padding: 7px 10px;
+  border: 1px solid currentColor;
+  border-radius: 8px;
+}
+
+.status-pending {
+  color: var(--warning);
+}
+
+.status-processing {
+  color: var(--blue);
+}
+
+.status-completed {
+  color: var(--success);
+}
+
+.status-cancelled {
+  color: var(--danger);
+}
+
+.timeline {
+  text-align: left;
+  border-left: 2px solid var(--border);
+  padding-left: 15px;
+  margin: 18px 8px;
+}
+
+.timeline-item {
+  padding: 12px 0;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+/* =================================
+   14. РАВЗАНАҲО
+================================= */
+
+.modal {
+  width: min(460px,calc(100% - 30px));
+  max-height: 88vh;
+  margin: auto;
+  border-radius: 20px;
+  padding: 25px 20px;
+  overflow-y: auto;
+  text-align: center;
+}
+
+.modal h2 {
+  color: var(--primary);
+  font-size: 22px;
+  margin-bottom: 15px;
+}
+
+.modal p {
+  color: #cbd5e1;
+  font-size: 13px;
+  line-height: 1.8;
+  white-space: pre-line;
+}
+
+.modal button {
+  margin-top: 10px;
+}
+
+.receipt {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 13px;
+  margin: 17px 0;
+}
+
+.modal-icon {
+  font-size: 45px;
+  margin-bottom: 14px;
+}
+
+.toast {
+  position: fixed;
+  bottom: 95px;
+  left: 50%;
+  transform: translateX(-50%);
+  max-width: 90%;
+  width: max-content;
+  padding: 14px 18px;
+  background: #164e63;
+  color: white;
+  border: 1px solid var(--primary);
+  border-radius: 12px;
+  font-size: 13px;
+  text-align: center;
+  z-index: 500;
+}
+
+/* =================================
+   15. ҚИСМИ ПОЁНӢ
+================================= */
+
+footer {
+  margin-top: 30px;
+  padding: 30px 15px 115px;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  text-align: center;
+  line-height: 2;
+  font-size: 12px;
+}
+
+.footer-logo {
+  color: var(--primary);
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  z-index: 90;
+  background: #0d1627f5;
+  backdrop-filter: blur(15px);
+  border-top: 1px solid var(--border);
+  padding: 9px 0;
+  padding-bottom: calc(
+    9px + env(safe-area-inset-bottom)
+  );
+}
+
+.nav-inner {
+  max-width: 650px;
+  margin: auto;
+  display: flex;
+  justify-content: space-around;
+}
+
+.nav-btn {
+  flex: 1;
+  min-width: 0;
+  padding: 6px 2px;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.nav-btn span {
+  display: block;
+  font-size: 22px;
+  margin-bottom: 5px;
+}
+
+.nav-btn.active {
+  color: var(--primary);
+  background: #22d3ee12;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =================================
+   16. ТАРҲИ МОБИЛӢ
+================================= */
+
+@media (max-width:1000px) {
+  .games {
+    grid-template-columns: repeat(3,1fr);
+  }
+
+  .checkout-layout {
+    grid-template-columns: minmax(0,1fr) 290px;
+  }
+}
+
+@media (max-width:800px) {
+  .checkout-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .summary-panel {
+    position: static;
+  }
+
+  .orders-list {
+    grid-template-columns: 1fr;
+  }
+
+  .order-stats {
+    grid-template-columns: repeat(3,1fr);
+  }
+}
+
+@media (max-width:700px) {
+  main {
+    padding: 13px;
+  }
+
+  .header-inner {
+    padding: 12px;
+  }
+
+  .logo {
+    gap: 6px;
+  }
+
+  .logo svg {
+    width: 35px;
+    height: 35px;
+  }
+
+  .logo-text {
+    font-size: 17px;
+  }
+
+  .logo-sub {
+    font-size: 7px;
+  }
+
+  .icon-btn {
+    width: 34px;
+    height: 34px;
+    font-size: 19px;
+  }
+
+  .currency {
+    padding: 7px;
+    font-size: 10px;
+  }
+
+  .slide {
+    min-height: 235px;
+    padding: 22px 15px;
+  }
+
+  .features {
+    gap: 7px;
+  }
+
+  .feature {
+    font-size: 10px;
+  }
+
+  .games {
+    grid-template-columns: repeat(2,1fr);
+    gap: 11px;
+  }
+
+  .game-cover {
+    height: 130px;
+  }
+
+  .cover-symbol {
+    font-size: 44px;
+  }
+
+  .game-info {
+    padding: 11px;
+  }
+
+  .game-info h3 {
+    font-size: 14px;
+    min-height: 40px;
+  }
+
+  .game-info button {
+    padding: 11px 4px;
+    font-size: 11px;
+  }
+
+  .price {
+    font-size: 18px;
+  }
+
+  .packages {
+    grid-template-columns: repeat(2,1fr);
+  }
+
+  .checkout-hero {
+    padding: 15px;
+    gap: 13px;
+  }
+
+  .checkout-hero h1 {
+    font-size: 22px;
+  }
+
+  .checkout-icon {
+    width: 68px;
+    height: 68px;
+    font-size: 38px;
+  }
+
+  .panel {
+    padding: 15px;
+  }
+
+  .stat span {
+    font-size: 10px;
+  }
+
+  .order-stats {
+    grid-template-columns: repeat(2,1fr);
+  }
+
+  .section-header h2 {
+    font-size: 18px;
+  }
+
+  .filters select {
+    min-width: 100%;
+  }
+
+  .filters button {
+    flex: 1;
+  }
+
+  .nav-btn {
+    font-size: 10px;
+  }
+}
+
+@media (max-width:355px) {
+  .currency {
+    display: none;
+  }
+}
+
+@media (max-width:300px) {
+  .games,
+  .packages {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion:reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- =================================
+     САРЛАВҲА
+================================= -->
+
+<header>
+
+  <div class="header-inner">
+
+    <button class="logo"
+      onclick="goHome()"
+      aria-label="Саҳифаи асосӣ">
+
+      <svg viewBox="0 0 100 100"
+        aria-hidden="true">
+
+        <path d="M13 11 L38 29 L50 21
+          L62 29 L87 11 L79 58 L65 81
+          L50 94 L35 81 L21 58 Z"
+          fill="#22d3ee"/>
+
+        <path d="M23 25 L39 39 L50 31
+          L61 39 L77 25 L70 56
+          L50 82 L30 56 Z"
+          fill="#080e1c"/>
+
+        <path d="M27 43 L45 51 L34 57 Z
+          M73 43 L55 51 L66 57 Z"
+          fill="#67e8f9"/>
+
+        <path d="M42 66 L58 66 L50 74 Z"
+          fill="#22d3ee"/>
+
+      </svg>
+
+      <div>
+        <div class="logo-text">
+          WOLF STORE
+        </div>
+
+        <div class="logo-sub">
+          POWERED BY WOLF TECH
+        </div>
+      </div>
+
+    </button>
+
+    <div class="header-actions">
+
+      <div class="currency">🇹🇯 TJS</div>
+
+      <button class="icon-btn"
+        onclick="showFavorites()"
+        aria-label="Дӯстдоштаҳо">
+
+        ♡
+
+        <span id="favCount"
+          class="counter">0</span>
+
+      </button>
+
+      <button class="icon-btn"
+        onclick="showProfile()"
+        aria-label="Профил">
+
+        👤
+
+      </button>
+
+      <button class="icon-btn"
+        onclick="openDialog('menu')"
+        aria-label="Меню">
+
+        ☰
+
+      </button>
+
+    </div>
+
+  </div>
+
+  <div id="serverStatus"
+    class="server-status"
+    role="status">
+
+    <span class="status-dot"></span>
+
+    <span id="serverText">
+      Пайвастшавӣ ба сервер...
+    </span>
+
+  </div>
+
+</header>
+
+<!-- МЕНЮ -->
+
+<dialog id="menu"
+  class="side-menu"
+  aria-label="Менюи WOLF Store">
+
+  <div class="section-header">
+
+    <h2>🐺 WOLF Store</h2>
+
+    <button class="icon-btn"
+      onclick="closeDialog('menu')"
+      aria-label="Пӯшидан">
+
+      ×
+
+    </button>
+
+  </div>
+
+  <button class="menu-link"
+    onclick="goHome()">
+    🏠 Саҳифаи асосӣ
+  </button>
+
+  <button class="menu-link"
+    onclick="goToGames()">
+    🎮 Ҳамаи бозиҳо
+  </button>
+
+  <button class="menu-link"
+    onclick="showFavorites()">
+    ❤️ Дӯстдоштаҳо
+  </button>
+
+  <button class="menu-link"
+    onclick="showOrders()">
+    📦 Фармоишҳои ман
+  </button>
+
+  <button class="menu-link"
+    onclick="showProfile()">
+    👤 Профили ман
+  </button>
+
+  <button class="menu-link"
+    onclick="reloadCatalog()">
+    ↻ Навсозии каталог
+  </button>
+
+  <button class="menu-link"
+    onclick="showSupport()">
+    🎧 Дастгирӣ
+  </button>
+
+  <button class="menu-link"
+    onclick="showAbout()">
+    ℹ️ Дар бораи мо
+  </button>
+
+  <p class="muted small">
+    WOLF Store 0.0.6 Alpha
+  </p>
+
+</dialog>
+
+<main>
+
+<!-- =================================
+     САҲИФАИ АСОСӢ
+================================= -->
+
+<section id="homePage" class="page">
+
+  <div class="notice">
+
+    🧪 Муҳити санҷишӣ.
+    Сервер воқеӣ аст, аммо нархҳо,
+    бастаҳо ва фармоишҳо намунавӣ мебошанд.
+    Пардохти воқеӣ дастрас нест.
+
+  </div>
+
+  <section class="banner">
+
+    <article class="slide slide-one active">
+
+      <div class="slide-content">
+
+        <div class="tag">WOLF GAMING</div>
+
+        <h1>Ба сатҳи нав гузаред!</h1>
+
+        <p>
+          Каталоги рақамии WOLF Store.
+          Акнун бо пойгоҳи маълумоти серверӣ.
+        </p>
+
+        <button class="primary"
+          onclick="goToGames()">
+
+          Интихоби бозӣ →
+
+        </button>
+
+      </div>
+
+      <div class="banner-icon">💎</div>
+
+    </article>
+
+    <article class="slide slide-two">
+
+      <div class="slide-content">
+
+        <div class="tag">FREE FIRE</div>
+
+        <h2>Қаҳрамони бозӣ шавед!</h2>
+
+        <p>Бастаҳои намунавии алмос.</p>
+
+        <button class="primary"
+          onclick="selectGame('freefire')">
+
+          Интихоби баста →
+
+        </button>
+
+      </div>
+
+      <div class="banner-icon">🔥</div>
+
+    </article>
+
+    <article class="slide slide-three">
+
+      <div class="slide-content">
+
+        <div class="tag">PUBG MOBILE</div>
+
+        <h2>Ба майдони набард!</h2>
+
+        <p>Бастаҳои намунавии UC.</p>
+
+        <button class="primary"
+          onclick="selectGame('pubg')">
+
+          Интихоби UC →
+
+        </button>
+
+      </div>
+
+      <div class="banner-icon">🎯</div>
+
+    </article>
+
+  </section>
+
+  <div class="banner-controls">
+
+    <button class="dot active"
+      aria-label="Баннери 1"
+      onclick="changeSlide(0)"></button>
+
+    <button class="dot"
+      aria-label="Баннери 2"
+      onclick="changeSlide(1)"></button>
+
+    <button class="dot"
+      aria-label="Баннери 3"
+      onclick="changeSlide(2)"></button>
+
+    <button id="pauseButton"
+      class="pause-btn"
+      aria-label="Боздоштани баннерҳо"
+      onclick="toggleSlides()">⏸</button>
+
+  </div>
+
+  <div class="features">
+
+    <div class="feature">
+      <span>☁️</span>
+      Сервери марказӣ
+    </div>
+
+    <div class="feature">
+      <span>🔐</span>
+      Ҳисоби шахсӣ
+    </div>
+
+    <div class="feature">
+      <span>📦</span>
+      Таърихи фармоишҳо
+    </div>
+
+  </div>
+
+  <section id="catalog">
+
+    <div class="search-box">
+
+      <input id="search"
+        class="input"
+        aria-label="Ҷустуҷӯи бозӣ"
+        placeholder="🔍 Ҷустуҷӯи бозӣ..."
+        oninput="renderGames()">
+
+      <button class="secondary"
+        onclick="clearSearch()">
+
+        ×
+
+      </button>
+
+    </div>
+
+    <div id="categories"
+      class="categories"></div>
+
+    <div class="filters">
+
+      <select id="sortGames"
+        aria-label="Мураттабсозии бозиҳо"
+        onchange="renderGames()">
+
+        <option value="popular">
+          Бо маъруфият
+        </option>
+
+        <option value="cheap">
+          Арзонтарин
+        </option>
+
+        <option value="expensive">
+          Қиматтарин
+        </option>
+
+        <option value="az">
+          Аз A то Z
+        </option>
+
+        <option value="za">
+          Аз Z то A
+        </option>
+
+      </select>
+
+      <button id="favoriteFilter"
+        class="secondary favorite-filter"
+        onclick="toggleFavoriteFilter()">
+
+        ♡ Дӯстдоштаҳо
+
+      </button>
+
+      <button class="secondary"
+        onclick="resetFilters()">
+
+        ↻ Барқароркунӣ
+
+      </button>
+
+    </div>
+
+    <div class="stats">
+
+      <div class="stat">
+        <strong id="totalGames">0</strong>
+        <span>Ҳамаи бозиҳо</span>
+      </div>
+
+      <div class="stat">
+        <strong id="visibleGames">0</strong>
+        <span>Нишондодашуда</span>
+      </div>
+
+      <div class="stat">
+        <strong id="totalFavorites">0</strong>
+        <span>Дӯстдоштаҳо</span>
+      </div>
+
+    </div>
+
+    <div class="section-header">
+
+      <h2 id="catalogTitle">
+        🎮 Ҳамаи бозиҳо
+      </h2>
+
+      <span id="gameCount"
+        class="muted small"></span>
+
+    </div>
+
+    <div id="catalogLoading"
+      class="empty">
+
+      Пайвастшавӣ ба пойгоҳи маълумот...
+
+    </div>
+
+    <div id="games" class="games"></div>
+
+    <div id="emptyGames"
+      class="empty"
+      hidden>
+
+      <h3 id="emptyGamesText">
+        Ягон бозӣ ёфт нашуд.
+      </h3>
+
+      <button class="primary"
+        onclick="resetFilters()">
+
+        Ҳамаи бозиҳо
+
+      </button>
+
+    </div>
+
+  </section>
+
+</section>
+
+<!-- =================================
+     САҲИФАИ ХАРИД
+================================= -->
+
+<section id="checkoutPage"
+  class="page"
+  hidden>
+
+  <button class="secondary"
+    onclick="backToCatalog()">
+
+    ← Бозгашт
+
+  </button>
+
+  <div id="checkoutHero"
+    class="checkout-hero">
+
+    <div id="checkoutIcon"
+      class="checkout-icon"></div>
+
+    <div>
+      <span class="tag">ХАРИДИ САНҶИШӢ</span>
+
+      <h1 id="checkoutName"
+        tabindex="-1"></h1>
+
+      <p id="checkoutDescription"
+        class="small"></p>
+    </div>
+
+  </div>
+
+  <div class="notice">
+
+    Танҳо ID-и намунавиро истифода баред.
+    Маълумоти фармоиш дар сервер сабт мешавад.
+    Пароли бозӣ ва маълумоти бонкиро нанависед.
+
+  </div>
+
+  <form id="checkoutForm">
+
+    <div class="checkout-layout">
+
+      <div>
+
+        <div class="panel">
+
+          <h2>1. Маълумоти бозингар</h2>
+
+          <div class="field">
+
+            <label id="playerLabel"
+              for="playerId">
+
+              ID-и бозингар
+
+            </label>
+
+            <input id="playerId"
+              class="input"
+              maxlength="40"
+              autocomplete="off"
+              spellcheck="false"
+              oninput="checkoutChanged()">
+
+            <div id="playerStatus"
+              class="field-status"></div>
+
+          </div>
+
+          <div id="serverField"
+            class="field"
+            hidden>
+
+            <label id="serverLabel"
+              for="serverId">
+
+              Сервер
+
+            </label>
+
+            <input id="serverId"
+              class="input"
+              maxlength="25"
+              autocomplete="off"
+              oninput="checkoutChanged()">
+
+            <div id="serverFieldStatus"
+              class="field-status"></div>
+
+          </div>
+
+          <button type="button"
+            class="secondary"
+            onclick="fillDemoData()">
+
+            🧪 Маълумоти намунавӣ
+
+          </button>
+
+          <p class="small muted"
+            style="margin-top:12px">
+
+            Санҷиш танҳо шакли ID-ро
+            муайян мекунад.
+
+          </p>
+
+        </div>
+
+        <div class="panel">
+
+          <h2>2. Интихоби баста</h2>
+
+          <div id="packages"
+            class="packages"></div>
+
+          <p class="muted small"
+            style="margin-top:12px">
+
+            Нархҳо аз пойгоҳи маълумоти
+            WOLF Store гирифта мешаванд.
+            Ҳамаи бастаҳо намунавӣ мебошанд.
+
+          </p>
+
+        </div>
+
+        <div class="panel">
+
+          <h2>3. Усули пардохт</h2>
+
+          <div class="notice">
+
+            🧪 Пардохти санҷишӣ.
+            Маблағи воқеӣ ситонида намешавад.
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <aside class="panel summary-panel">
+
+        <h2>4. Хулосаи фармоиш</h2>
+
+        <div id="checkoutSummary"></div>
+
+        <hr>
+
+        <div class="summary-row">
+
+          <strong>Ҳамагӣ</strong>
+
+          <strong id="totalPrice"
+            class="total">
+
+            0.00 TJS
+
+          </strong>
+
+        </div>
+
+        <div id="checkoutAuthNotice"
+          class="notice">
+
+          Барои сабти фармоиш ба
+          аккаунти худ ворид шавед.
+
+        </div>
+
+        <button id="checkoutLoginButton"
+          type="button"
+          class="secondary full"
+          onclick="showProfile(true)">
+
+          👤 Воридшавӣ
+
+        </button>
+
+        <label class="agreement">
+
+          <input type="checkbox"
+            id="agreement"
+            onchange="updateSummary()">
+
+          <span>
+
+            Маълумотро санҷидам.
+            Медонам, ки ин фармоиш
+            санҷишӣ буда, дар сервер
+            нигоҳ дошта мешавад.
+
+          </span>
+
+        </label>
+
+        <button id="confirmButton"
+          type="submit"
+          class="primary full"
+          disabled>
+
+          Тасдиқи фармоиш →
+
+        </button>
+
+      </aside>
+
+    </div>
+
+  </form>
+
+</section>
+
+<!-- =================================
+     САҲИФАИ ФАРМОИШҲО
+================================= -->
+
+<section id="ordersPage"
+  class="page"
+  hidden>
+
+  <div class="orders-heading">
+
+    <div class="tag">WOLF STORE • ORDERS</div>
+
+    <h1>📦 Фармоишҳои ман</h1>
+
+    <p class="muted small">
+
+      Фармоишҳои дар сервер
+      нигоҳдошташудаи Шумо.
+
+    </p>
+
+  </div>
+
+  <div class="notice">
+
+    Ҳамаи фармоишҳо санҷишӣ мебошанд.
+    Ҳолати фармоишро сервер муайян мекунад.
+
+  </div>
+
+  <div id="ordersGuest"
+    class="empty"
+    hidden>
+
+    <h3>Ба аккаунти худ ворид шавед.</h3>
+
+    <button class="primary"
+      onclick="showProfile()">
+
+      Воридшавӣ
+
+    </button>
+
+  </div>
+
+  <div id="ordersContent" hidden>
+
+    <div id="orderStats"
+      class="stats order-stats"></div>
+
+    <div class="panel">
+
+      <p class="muted small">
+
+        Маблағи намунавии
+        фармоишҳои бекорнашуда
+
+      </p>
+
+      <div id="orderTotal"
+        class="price">0.00 TJS</div>
+
+      <p class="muted small">
+
+        Маблағи воқеан ситонидашуда:
+        0.00 TJS
+
+      </p>
+
+    </div>
+
+    <div class="search-box">
+
+      <input id="orderSearch"
+        class="input"
+        aria-label="Ҷустуҷӯи фармоиш"
+        placeholder="Рақам ё номи бозӣ..."
+        oninput="renderOrders()">
+
+      <button class="secondary"
+        onclick="clearOrderSearch()">×</button>
+
+    </div>
+
+    <div class="filters">
+
+      <select id="orderFilter"
+        aria-label="Ҳолати фармоиш"
+        onchange="renderOrders()">
+
+        <option value="all">
+          Ҳамаи ҳолатҳо
+        </option>
+
+        <option value="pending">
+          Дар интизорӣ
+        </option>
+
+        <option value="processing">
+          Дар коркард
+        </option>
+
+        <option value="completed">
+          Иҷрошуда
+        </option>
+
+        <option value="cancelled">
+          Бекоршуда
+        </option>
+
+      </select>
+
+      <select id="orderSort"
+        aria-label="Мураттабсозии фармоиш"
+        onchange="renderOrders()">
+
+        <option value="newest">
+          Навтарин
+        </option>
+
+        <option value="oldest">
+          Кӯҳнатарин
+        </option>
+
+        <option value="expensive">
+          Маблағи зиёдтарин
+        </option>
+
+        <option value="cheap">
+          Маблағи камтарин
+        </option>
+
+      </select>
+
+      <button class="secondary"
+        onclick="resetOrderFilters()">
+
+        ↻ Барқароркунӣ
+
+      </button>
+
+      <button class="secondary"
+        onclick="loadOrders()">
+
+        ☁️ Навсозӣ
+
+      </button>
+
+    </div>
+
+    <div id="ordersLoading"
+      class="empty"
+      hidden>
+
+      Боргирии фармоишҳо...
+
+    </div>
+
+    <div id="ordersList"
+      class="orders-list"></div>
+
+    <div id="ordersEmpty"
+      class="empty"
+      hidden>
+
+      Ягон фармоиш ёфт нашуд.
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- =================================
+     ПРОФИЛ ВА AUTH
+================================= -->
+
+<section id="profilePage"
+  class="page"
+  hidden>
+
+  <div class="auth-wrapper">
+
+    <div class="auth-heading">
+
+      <div class="avatar">🐺</div>
+
+      <h1>WOLF Account</h1>
+
+      <p class="muted small">
+
+        Ҳисоби шахсии WOLF Store
+
+      </p>
+
+    </div>
+
+    <!-- ВОРИДШАВӢ -->
+
+    <div id="guestProfile"
+      class="panel">
+
+      <div class="auth-tabs">
+
+        <button id="loginTab"
+          class="secondary active"
+          onclick="setAuthMode('login')">
+
+          Воридшавӣ
+
+        </button>
+
+        <button id="registerTab"
+          class="secondary"
+          onclick="setAuthMode('register')">
+
+          Бақайдгирӣ
+
+        </button>
+
+      </div>
+
+      <form id="authForm">
+
+        <div class="field">
+
+          <label for="email">
+
+            Почтаи электронӣ
+
+          </label>
+
+          <input id="email"
+            type="email"
+            class="input"
+            autocomplete="email"
+            placeholder="example@gmail.com"
+            required>
+
+        </div>
+
+        <div class="field">
+
+          <label for="password">
+
+            Парол
+
+          </label>
+
+          <div class="password-wrap">
+
+            <input id="password"
+              type="password"
+              class="input"
+              minlength="8"
+              autocomplete="current-password"
+              placeholder="Камаш 8 аломат"
+              required>
+
+            <button type="button"
+              class="icon-btn"
+              aria-label="Намоиши парол"
+              onclick="togglePassword()">
+
+              👁
+
+            </button>
+
+          </div>
+
+        </div>
+
+        <div id="authMessage"
+          class="auth-message"
+          role="status"></div>
+
+        <button id="authSubmit"
+          type="submit"
+          class="primary full">
+
+          Ворид шудан
+
+        </button>
+
+      </form>
+
+      <p class="muted small"
+        style="margin-top:15px">
+
+        Бақайдгирӣ тавассути Supabase Auth
+        анҷом дода мешавад.
+        Парол дар ҷадвали фармоишҳо
+        нигоҳ дошта намешавад.
+
+      </p>
+
+    </div>
+
+    <!-- ПРОФИЛИ ФАЪОЛ -->
+
+    <div id="userProfile"
+      class="panel"
+      hidden>
+
+      <h2>Ҳисоби шахсии ман</h2>
+
+      <div class="summary-row">
+
+        <span>Ҳолат</span>
+
+        <strong style="color:#4ade80">
+
+          Ворид шудаед
+
+        </strong>
+
+      </div>
+
+      <div class="summary-row">
+
+        <span>Почта</span>
+
+        <strong id="profileEmail"></strong>
+
+      </div>
+
+      <hr>
+
+      <form id="profileForm">
+
+        <div class="field">
+
+          <label for="displayName">
+
+            Номи намоишӣ
+
+          </label>
+
+          <input id="displayName"
+            class="input"
+            maxlength="60"
+            required>
+
+        </div>
+
+        <button id="saveProfileButton"
+          class="primary full"
+          type="submit">
+
+          Нигоҳ доштани профил
+
+        </button>
+
+      </form>
+
+      <button class="secondary full"
+        style="margin-top:12px"
+        onclick="showOrders()">
+
+        📦 Фармоишҳои ман
+
+      </button>
+
+      <button id="returnCheckoutButton"
+        class="secondary full"
+        style="margin-top:12px"
+        onclick="returnToCheckout()"
+        hidden>
+
+        ← Идома додани харид
+
+      </button>
+
+      <button id="logoutButton"
+        class="danger full"
+        style="margin-top:12px"
+        onclick="logout()">
+
+        Баромадан аз аккаунт
+
+      </button>
+
+    </div>
+
+  </div>
+
+</section>
+
+</main>
+
+<!-- =================================
+     РАВЗАНАИ ИТТИЛООТ
+================================= -->
+
+<dialog id="infoModal" class="modal">
+
+  <div class="modal-icon">ℹ️</div>
+
+  <h2 id="infoTitle"></h2>
+
+  <p id="infoText"></p>
+
+  <button class="primary full"
+    onclick="closeDialog('infoModal')">
+
+    Фаҳмо
+
+  </button>
+
+</dialog>
+
+<!-- ПЕШНАМОИШИ ФАРМОИШ -->
+
+<dialog id="reviewModal"
+  class="modal">
+
+  <div class="modal-icon">📋</div>
+
+  <h2>Санҷиши фармоиш</h2>
+
+  <div id="reviewReceipt"
+    class="receipt"></div>
+
+  <p>
+
+    Нарх дар сервер аз нав санҷида мешавад.
+    Маблағи воқеӣ ситонида намешавад.
+
+  </p>
+
+  <button id="finalConfirm"
+    class="primary full"
+    onclick="createOrder()">
+
+    ✓ Сабт дар сервер
+
+  </button>
+
+  <button id="closeReview"
+    class="secondary full"
+    onclick="closeDialog('reviewModal')">
+
+    Тағйир додани маълумот
+
+  </button>
+
+</dialog>
+
+<!-- ФАРМОИШИ САБТШУДА -->
+
+<dialog id="successModal"
+  class="modal">
+
+  <div class="modal-icon">✅</div>
+
+  <h2>Фармоиш дар сервер сабт шуд!</h2>
+
+  <div id="successReceipt"
+    class="receipt"></div>
+
+  <p>
+
+    Фармоиши санҷишӣ қабул шуд.
+    Ягон маблағ ситонида нашуд.
+
+  </p>
+
+  <button class="primary full"
+    onclick="showOrders()">
+
+    Дидани фармоишҳо
+
+  </button>
+
+  <button class="secondary full"
+    onclick="goToGames()">
+
+    Бозгашт ба каталог
+
+  </button>
+
+</dialog>
+
+<!-- ТАФСИЛОТИ ФАРМОИШ -->
+
+<dialog id="detailsModal"
+  class="modal">
+
+  <div class="modal-icon">📦</div>
+
+  <h2 id="detailsTitle"></h2>
+
+  <div id="detailsReceipt"
+    class="receipt"></div>
+
+  <h3>Таърихи ҳолатҳо</h3>
+
+  <div id="orderTimeline"
+    class="timeline"></div>
+
+  <button class="secondary full"
+    onclick="copyOrderNumber()">
+
+    📋 Нусхаи рақами фармоиш
+
+  </button>
+
+  <button id="cancelButton"
+    class="danger full"
+    onclick="cancelOrder()">
+
+    Бекор кардани фармоиш
+
+  </button>
+
+  <button class="secondary full"
+    onclick="repeatOrder()">
+
+    ↻ Такрори фармоиш
+
+  </button>
+
+  <button class="secondary full"
+    onclick="closeDialog('detailsModal')">
+
+    Пӯшидан
+
+  </button>
+
+</dialog>
+
+<footer>
+
+  <div class="footer-logo">
+    🐺 WOLF STORE
+  </div>
+
+  <p>Маҳсулоти WOLF TECH</p>
+
+  <p>Версияи 0.0.6 Alpha</p>
+
+  <p>Supabase • PostgreSQL • Auth • RLS</p>
+
+  <p>Танҳо муҳити санҷишӣ</p>
+
+  <p>© 2026 WOLF TECH</p>
+
+</footer>
+
+<nav class="bottom-nav"
+  aria-label="Навигатсия">
+
+  <div class="nav-inner">
+
+    <button id="navHome"
+      class="nav-btn active"
+      onclick="goHome()">
+
+      <span>🏠</span>
+      Асосӣ
+
+    </button>
+
+    <button id="navGames"
+      class="nav-btn"
+      onclick="goToGames()">
+
+      <span>🎮</span>
+      Бозиҳо
+
+    </button>
+
+    <button id="navFavorites"
+      class="nav-btn"
+      onclick="showFavorites()">
+
+      <span>❤️</span>
+      Дӯстдошта
+
+    </button>
+
+    <button id="navOrders"
+      class="nav-btn"
+      onclick="showOrders()">
+
+      <span>📦</span>
+      Фармоиш
+
+    </button>
+
+    <button id="navProfile"
+      class="nav-btn"
+      onclick="showProfile()">
+
+      <span>👤</span>
+      Профил
+
+    </button>
+
+  </div>
+
+</nav>
+
+<!-- =================================
+     SUPABASE JAVASCRIPT LIBRARY
+================================= -->
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+
+/* =================================
+   1. ТАНЗИМОТИ SUPABASE
+
+   ТАНҲО ИН ДУ САТРРО ИВАЗ КУНЕД.
+================================= */
+
+const SUPABASE_URL = "https://jnlsyslrpzkjefyupqea.supabase.co";
+
+const SUPABASE_KEY = "sb_publishable_5ngCW9mjwIbrMKQZPHYGDg_DmE-Z2CK";
+
+/* =================================
+   2. ТАҒЙИРЁБАНДАҲО
+================================= */
+
+const $ = id => document.getElementById(id);
+
+let db = null;
+let currentUser = null;
+
+let games = [];
+let allPackages = [];
+let orders = [];
+
+let catalogReady = false;
+let activePage = "homePage";
+let activeCategory = "all";
+
+let favoritesOnly = false;
+let favorites = loadFavorites();
+
+let currentGame = null;
+let selectedPackage = null;
+let pendingOrder = null;
+let activeOrderId = null;
+
+let authMode = "login";
+let returnAfterAuth = false;
+
+let authBusy = false;
+let orderBusy = false;
+let orderLoadVersion = 0;
+
+let toastTimer = null;
+let toastElement = null;
+
+let catalogScroll = 0;
+
+const categoryNames = {
+  all:"Ҳама",
+  action:"Экшен",
+  moba:"MOBA",
+  rpg:"RPG",
+  strategy:"Стратегия",
+  sport:"Варзиш",
+  other:"Дигар"
+};
+
+const categoryIcons = {
+  all:"🎮",
+  action:"🔥",
+  moba:"⚔️",
+  rpg:"✨",
+  strategy:"🏰",
+  sport:"⚽",
+  other:"🎲"
+};
+
+const statusNames = {
+  pending:"Дар интизорӣ",
+  processing:"Дар коркард",
+  completed:"Иҷрошуда",
+  cancelled:"Бекоршуда"
+};
+
+/* =================================
+   3. ФУНКСИЯҲОИ ЁРИРАСОН
+================================= */
+
+function esc(value) {
+
+  return String(value ?? "").replace(
+    /[&<>"']/g,
+    char => ({
+      "&":"&amp;",
+      "<":"&lt;",
+      ">":"&gt;",
+      '"':"&quot;",
+      "'":"&#39;"
+    })[char]
+  );
+
+}
+
+function money(value) {
+
+  return Number(value).toFixed(2) + " TJS";
+
+}
+
+function formatDate(value) {
+
+  const date = new Date(value);
+
+  if (Number.isNaN(date.getTime())) {
+    return "Сана номуайян";
+  }
+
+  return new Intl.DateTimeFormat(
+    "ru-RU",
+    {
+      day:"2-digit",
+      month:"2-digit",
+      year:"numeric",
+      hour:"2-digit",
+      minute:"2-digit",
+      timeZone:"Asia/Dushanbe"
+    }
+  ).format(date);
+
+}
+
+function row(label,value) {
+
+  return `
+    <div class="summary-row">
+      <span>${esc(label)}</span>
+      <strong>${esc(value)}</strong>
+    </div>
+  `;
+
+}
+
+function safeColor(color) {
+
+  return /^#[0-9a-f]{6}$/i.test(color)
+    ? color : "#164e63";
+
+}
+
+function statusHTML(status) {
+
+  const safe = Object.keys(statusNames)
+    .includes(status)
+      ? status : "pending";
+
+  return `
+    <span class="status-badge status-${safe}">
+      ${esc(statusNames[safe])}
+      (санҷишӣ)
+    </span>
+  `;
+
+}
+
+function errorMessage(error) {
+
+  const text = String(
+    error?.message || error || ""
+  );
+
+  if (text.includes("AUTH_REQUIRED")) {
+    return "Ба аккаунти худ ворид шавед.";
+  }
+
+  if (text.includes("INVALID_PLAYER_ID")) {
+    return "Шакли ID нодуруст аст.";
+  }
+
+  if (text.includes("INVALID_SERVER_ID")) {
+    return "Шакли сервер нодуруст аст.";
+  }
+
+  if (text.includes("PACKAGE_NOT_FOUND")) {
+    return "Баста дигар дастрас нест.";
+  }
+
+  if (text.includes("GAME_NOT_FOUND")) {
+    return "Бозӣ дастрас нест.";
+  }
+
+  if (text.includes("RATE_LIMIT")) {
+    return "Фармоишҳо аз ҳад зиёданд. Баъдтар санҷед.";
+  }
+
+  if (text.includes("DEMO_ORDER_LIMIT")) {
+    return "Маҳдудияти фармоишҳои санҷишӣ пур шуд.";
+  }
+
+  if (
+    text.toLowerCase()
+      .includes("invalid login credentials")
+  ) {
+    return "Почта ё парол нодуруст аст.";
+  }
+
+  if (
+    text.toLowerCase()
+      .includes("email not confirmed")
+  ) {
+    return "Аввал почтаи худро тасдиқ кунед.";
+  }
+
+  return text || "Хатои номуайян.";
+
+}
+
+function showToast(message) {
+
+  clearTimeout(toastTimer);
+
+  if (toastElement) {
+    toastElement.remove();
+  }
+
+  const element =
+    document.createElement("div");
+
+  element.className = "toast";
+  element.setAttribute("role","status");
+  element.textContent = message;
+
+  const dialog = Array.from(
+    document.querySelectorAll("dialog[open]")
+  ).pop();
+
+  if (dialog) {
+
+    element.style.position = "sticky";
+    element.style.bottom = "0";
+    element.style.left = "auto";
+    element.style.transform = "none";
+    element.style.margin = "10px auto";
+
+  }
+
+  (dialog || document.body)
+    .appendChild(element);
+
+  toastElement = element;
+
+  toastTimer = setTimeout(() => {
+
+    element.remove();
+
+  },3500);
+
+}
+
+function setServerStatus(status,message) {
+
+  $("serverStatus").className =
+    "server-status " + status;
+
+  $("serverText").textContent = message;
+
+}
+
+/* =================================
+   4. РАВЗАНАҲО
+================================= */
+
+function openDialog(id) {
+
+  const dialog = $(id);
+
+  if (!dialog.open) {
+    dialog.showModal();
+  }
+
+  syncDialogs();
+
+}
+
+function closeDialog(id) {
+
+  if (orderBusy && id === "reviewModal") {
+    return;
+  }
+
+  if ($(id).open) {
+    $(id).close();
+  }
+
+  syncDialogs();
+
+}
+
+function closeAllDialogs() {
+
+  document.querySelectorAll("dialog[open]")
+    .forEach(dialog => dialog.close());
+
+  syncDialogs();
+
+}
+
+function syncDialogs() {
+
+  document.body.style.overflow =
+    document.querySelector("dialog[open]")
+      ? "hidden" : "";
+
+  startSlides();
+
+}
+
+document.querySelectorAll("dialog")
+  .forEach(dialog => {
+
+    dialog.addEventListener(
+      "close",syncDialogs
+    );
+
+    dialog.addEventListener(
+      "cancel",event => {
+
+        if (
+          orderBusy &&
+          dialog.id === "reviewModal"
+        ) {
+          event.preventDefault();
+        }
+
+      }
+    );
+
+  });
+
+function showInfo(title,text) {
+
+  closeDialog("menu");
+
+  $("infoTitle").textContent = title;
+  $("infoText").textContent = text;
+
+  openDialog("infoModal");
+
+}
+
+/* =================================
+   5. ПАЙВАСТШАВӢ БА SUPABASE
+================================= */
+
+async function initialize() {
+
+  renderCategories();
+  renderGames();
+  showSlide(0);
+
+  if (!window.supabase) {
+
+    setServerStatus(
+      "offline",
+      "Китобхонаи Supabase бор нашуд."
+    );
+
+    $("catalogLoading").textContent =
+      "Пайвасти интернетро санҷед.";
+
+    return;
+
+  }
+
+  if (
+    SUPABASE_URL.includes("YOUR-PROJECT") ||
+    SUPABASE_KEY.includes("YOUR-PUBLISHABLE")
+  ) {
+
+    setServerStatus(
+      "offline",
+      "Калидҳои Supabase ворид нашудаанд."
+    );
+
+    $("catalogLoading").textContent =
+      "SUPABASE_URL ва SUPABASE_KEY-ро " +
+      "дар дохили рамз иваз кунед.";
+
+    return;
+
+  }
+
+  try {
+
+    db = window.supabase.createClient(
+      SUPABASE_URL,
+      SUPABASE_KEY
+    );
+
+    db.auth.onAuthStateChange(
+      (event,session) => {
+
+        setTimeout(() => {
+
+          applySession(session);
+
+        },0);
+
+      }
+    );
+
+    const {data,error} =
+      await db.auth.getSession();
+
+    if (error) throw error;
+
+    applySession(data.session);
+
+    await loadCatalog();
+
+  } catch (error) {
+
+    setServerStatus(
+      "offline",
+      "Хатои пайвастшавӣ ба сервер"
+    );
+
+    $("catalogLoading").textContent =
+      errorMessage(error);
+
+  }
+
+}
+
+function requireDatabase() {
+
+  if (!db) {
+
+    showToast(
+      "Аввал Supabase-ро танзим кунед."
+    );
+
+    return false;
+
+  }
+
+  return true;
+
+}
+
+/* =================================
+   6. БОРГИРИИ КАТАЛОГ АЗ СЕРВЕР
+================================= */
+
+async function loadCatalog() {
+
+  if (!requireDatabase()) return;
+
+  $("catalogLoading").hidden = false;
+
+  $("catalogLoading").textContent =
+    "Боргирии каталог аз сервер...";
+
+  $("emptyGames").hidden = true;
+
+  setServerStatus(
+    "",
+    "Пайвастшавӣ ба сервер..."
+  );
+
+  try {
+
+    const [gamesResult,packagesResult] =
+      await Promise.all([
+
+        db.from("games")
+          .select("*")
+          .eq("active",true),
+
+        db.from("packages")
+          .select("*")
+          .eq("active",true)
+          .order("amount")
+
+      ]);
+
+    if (gamesResult.error) {
+      throw gamesResult.error;
+    }
+
+    if (packagesResult.error) {
+      throw packagesResult.error;
+    }
+
+    games = gamesResult.data || [];
+
+    allPackages = packagesResult.data || [];
+
+    catalogReady = true;
+
+    renderCategories();
+
+    renderGames();
+
+    $("catalogLoading").hidden = true;
+
+    setServerStatus(
+      "online",
+      "Каталог аз сервер бор шуд • " +
+      games.length + " бозӣ • " +
+      allPackages.length + " баста"
+    );
+
+  } catch (error) {
+
+    catalogReady = false;
+
+    games = [];
+    allPackages = [];
+
+    renderCategories();
+    renderGames();
+
+    $("catalogLoading").hidden = false;
+
+    $("catalogLoading").textContent =
+      "Хатои боргирӣ: " +
+      errorMessage(error);
+
+    setServerStatus(
+      "offline",
+      "Каталог аз сервер бор нашуд"
+    );
+
+  }
+
+}
+
+async function reloadCatalog() {
+
+  closeDialog("menu");
+
+  goHome();
+
+  await loadCatalog();
+
+}
+
+/* =================================
+   7. ДӮСТДОШТАҲО
+================================= */
+
+function loadFavorites() {
+
+  try {
+
+    const saved = JSON.parse(
+      localStorage.getItem(
+        "wolfStoreFavorites"
+      ) || "[]"
+    );
+
+    return Array.isArray(saved)
+      ? [...new Set(
+          saved.filter(
+            id => typeof id === "string"
+          )
+        )]
+      : [];
+
+  } catch {
+
+    return [];
+
+  }
+
+}
+
+function toggleFavorite(id) {
+
+  const exists = favorites.includes(id);
+
+  favorites = exists
+
+    ? favorites.filter(x => x !== id)
+
+    : [...favorites,id];
+
+  try {
+
+    localStorage.setItem(
+      "wolfStoreFavorites",
+      JSON.stringify(favorites)
+    );
+
+  } catch {
+
+    showToast(
+      "Нигоҳдории маҳаллӣ дастрас нест."
+    );
+
+  }
+
+  renderGames();
+
+}
+
+function toggleFavoriteFilter() {
+
+  favoritesOnly = !favoritesOnly;
+
+  setNav(
+    favoritesOnly
+      ? "navFavorites" : "navGames"
+  );
+
+  renderGames();
+
+}
+
+/* =================================
+   8. КАТЕГОРИЯҲО
+================================= */
+
+function renderCategories() {
+
+  $("categories").innerHTML = "";
+
+  Object.entries(categoryNames)
+    .forEach(([id,name]) => {
+
+      const button =
+        document.createElement("button");
+
+      button.className = "category";
+      button.dataset.category = id;
+
+      const count = id === "all"
+
+        ? games.length
+
+        : games.filter(
+            g => g.category === id
+          ).length;
+
+      button.textContent =
+
+        categoryIcons[id] + " " +
+        name + " (" + count + ")";
+
+      button.onclick = () => {
+
+        activeCategory = id;
+
+        renderGames();
+
+      };
+
+      $("categories").appendChild(button);
+
+    });
+
+}
+
+/* =================================
+   9. НАМОИШИ КАТАЛОГ
+================================= */
+
+function getPackages(id) {
+
+  return allPackages.filter(
+    p => p.game_id === id
+  );
+
+}
+
+function minimumPrice(id) {
+
+  const prices = getPackages(id)
+    .map(p => Number(p.price));
+
+  return prices.length
+    ? Math.min(...prices)
+    : Infinity;
+
+}
+
+function renderGames() {
+
+  const query = $("search").value
+    .toLowerCase().trim();
+
+  const sort = $("sortGames").value;
+
+  let list = games.filter(game => {
+
+    const text = [
+
+      game.name,
+      game.currency,
+      game.keywords,
+      categoryNames[game.category]
+
+    ].join(" ").toLowerCase();
+
+    return (
+
+      query.split(/\s+/).every(
+        word => text.includes(word)
+      ) &&
+
+      (
+        activeCategory === "all" ||
+        game.category === activeCategory
+      ) &&
+
+      (
+        !favoritesOnly ||
+        favorites.includes(game.id)
+      )
+
+    );
+
+  });
+
+  if (sort === "cheap") {
+
+    list.sort((a,b) =>
+      minimumPrice(a.id) -
+      minimumPrice(b.id)
+    );
+
+  } else if (sort === "expensive") {
+
+    list.sort((a,b) =>
+      minimumPrice(b.id) -
+      minimumPrice(a.id)
+    );
+
+  } else if (sort === "az") {
+
+    list.sort((a,b) =>
+      a.name.localeCompare(b.name)
+    );
+
+  } else if (sort === "za") {
+
+    list.sort((a,b) =>
+      b.name.localeCompare(a.name)
+    );
+
+  } else {
+
+    list.sort((a,b) =>
+      Number(b.popular) - Number(a.popular)
+    );
+
+  }
+
+  $("games").innerHTML = "";
+
+  list.forEach(game => {
+
+    const card =
+      document.createElement("article");
+
+    card.className = "game-card";
+
+    const favorite =
+      favorites.includes(game.id);
+
+    const price = minimumPrice(game.id);
+
+    card.innerHTML = `
+
+      <div class="game-cover"
+        style="background:linear-gradient(
+          145deg,#111827,
+          ${safeColor(game.color)}
+        )">
+
+        ${game.popular
+          ? '<span class="game-badge">Маъмул</span>'
+          : ''}
+
+        <button
+          class="favorite-btn
+            ${favorite ? 'active' : ''}"
+          aria-pressed="${favorite}"
+          aria-label="Дӯстдошта">
+
+          ${favorite ? '♥' : '♡'}
+
+        </button>
+
+        <span class="cover-symbol">
+          ${esc(game.icon)}
+        </span>
+
+        <span class="cover-name">
+          ${esc(game.name)}
+        </span>
+
+      </div>
+
+      <div class="game-info">
+
+        <h3>${esc(game.name)}</h3>
+
+        <p>${esc(game.currency)}</p>
+
+        <span class="game-category">
+
+          ${esc(
+            categoryNames[game.category]
+              || game.category
+          )}
+
+        </span>
+
+        <p>Нархи намунавӣ аз</p>
+
+        <div class="price">
+
+          ${Number.isFinite(price)
+            ? money(price)
+            : 'Дастрас нест'}
+
+        </div>
+
+        <button class="primary full buy-btn"
+          ${Number.isFinite(price)
+            ? '' : 'disabled'}>
+
+          Интихоби баста →
+
+        </button>
+
+      </div>
+
+    `;
+
+    card.querySelector(".favorite-btn")
+      .onclick = () =>
+        toggleFavorite(game.id);
+
+    card.querySelector(".buy-btn")
+      .onclick = () =>
+        selectGame(game.id);
+
+    $("games").appendChild(card);
+
+  });
+
+  document.querySelectorAll(".category")
+    .forEach(button => {
+
+      const active =
+        button.dataset.category
+          === activeCategory;
+
+      button.classList.toggle(
+        "active",active
+      );
+
+      button.setAttribute(
+        "aria-pressed",String(active)
+      );
+
+    });
+
+  $("favoriteFilter").classList.toggle(
+    "active",favoritesOnly
+  );
+
+  $("favoriteFilter").textContent =
+    favoritesOnly
+      ? "♥ Дӯстдоштаҳо"
+      : "♡ Дӯстдоштаҳо";
+
+  $("catalogTitle").textContent =
+    favoritesOnly
+      ? "❤️ Дӯстдоштаҳо"
+      : "🎮 Ҳамаи бозиҳо";
+
+  const favoriteCount = games.filter(
+    game => favorites.includes(game.id)
+  ).length;
+
+  $("totalGames").textContent =
+    games.length;
+
+  $("visibleGames").textContent =
+    list.length;
+
+  $("totalFavorites").textContent =
+    favoriteCount;
+
+  $("favCount").textContent =
+    favoriteCount;
+
+  $("gameCount").textContent =
+    list.length + " бозӣ";
+
+  $("emptyGames").hidden =
+    !catalogReady || list.length > 0;
+
+  $("emptyGamesText").textContent =
+    favoritesOnly && favoriteCount === 0
+      ? "Дӯстдоштаҳо холӣ мебошанд."
+      : "Ягон бозӣ ёфт нашуд.";
+
+}
+
+function clearSearch() {
+
+  $("search").value = "";
+
+  renderGames();
+
+}
+
+function resetFilters() {
+
+  activeCategory = "all";
+  favoritesOnly = false;
+
+  $("search").value = "";
+  $("sortGames").value = "popular";
+
+  renderGames();
+
+}
+
+/* =================================
+   10. БАННЕРҲО
+================================= */
+
+let currentSlide = 0;
+let slideTimer = null;
+
+const motion = window.matchMedia(
+  "(prefers-reduced-motion:reduce)"
+);
+
+let slidesPaused = motion.matches;
+
+function showSlide(index) {
+
+  const slides =
+    document.querySelectorAll(".slide");
+
+  const dots =
+    document.querySelectorAll(".dot");
+
+  currentSlide =
+    (index + slides.length) % slides.length;
+
+  slides.forEach((slide,i) => {
+
+    slide.classList.toggle(
+      "active",i === currentSlide
+    );
+
+  });
+
+  dots.forEach((dot,i) => {
+
+    const active = i === currentSlide;
+
+    dot.classList.toggle("active",active);
+
+    dot.setAttribute(
+      "aria-pressed",String(active)
+    );
+
+  });
+
+}
+
+function startSlides() {
+
+  clearInterval(slideTimer);
+
+  if (
+
+    activePage === "homePage" &&
+    !slidesPaused &&
+    !document.hidden &&
+    !document.querySelector("dialog[open]")
+
+  ) {
+
+    slideTimer = setInterval(
+      () => showSlide(currentSlide + 1),
+      6000
+    );
+
+  }
+
+  $("pauseButton").textContent =
+    slidesPaused ? "▶" : "⏸";
+
+  $("pauseButton").setAttribute(
+    "aria-label",
+    slidesPaused
+      ? "Идома додан"
+      : "Боздоштани баннерҳо"
+  );
+
+}
+
+function changeSlide(index) {
+
+  showSlide(index);
+  startSlides();
+
+}
+
+function toggleSlides() {
+
+  slidesPaused = !slidesPaused;
+
+  startSlides();
+
+}
+
+document.addEventListener(
+  "visibilitychange",startSlides
+);
+
+/* =================================
+   11. AUTH — ҲОЛАТИ АККАУНТ
+================================= */
+
+function applySession(session) {
+
+  const previousId = currentUser?.id;
+
+  currentUser = session?.user || null;
+
+  if (previousId !== currentUser?.id) {
+
+    orders = [];
+    activeOrderId = null;
+    pendingOrder = null;
+
+    orderLoadVersion++;
+
+    $("ordersList").innerHTML = "";
+    $("displayName").value = "";
+    $("profileEmail").textContent = "";
+    $("detailsReceipt").innerHTML = "";
+    $("orderTimeline").innerHTML = "";
+    $("successReceipt").innerHTML = "";
+
+    closeAllDialogs();
+
+  }
+
+  $("guestProfile").hidden =
+    Boolean(currentUser);
+
+  $("userProfile").hidden =
+    !currentUser;
+
+  $("profileEmail").textContent =
+    currentUser?.email || "";
+
+  $("ordersGuest").hidden =
+    Boolean(currentUser);
+
+  $("ordersContent").hidden =
+    !currentUser;
+
+  $("checkoutAuthNotice").hidden =
+    Boolean(currentUser);
+
+  $("checkoutLoginButton").hidden =
+    Boolean(currentUser);
+
+  $("returnCheckoutButton").hidden =
+    !(currentUser && returnAfterAuth &&
+      currentGame);
+
+  updateSummary();
+
+  if (currentUser) {
+
+    if (activePage === "profilePage") {
+
+      loadProfile();
+
+    }
+
+    if (activePage === "ordersPage") {
+
+      loadOrders();
+
+    }
+
+  }
+
+}
+
+/* =================================
+   12. AUTH — БАҚАЙДГИРӢ
+================================= */
+
+function setAuthMode(mode) {
+
+  authMode = mode;
+
+  $("loginTab").classList.toggle(
+    "active",mode === "login"
+  );
+
+  $("registerTab").classList.toggle(
+    "active",mode === "register"
+  );
+
+  $("authSubmit").textContent =
+    mode === "login"
+      ? "Ворид шудан"
+      : "Сохтани аккаунт";
+
+  $("password").autocomplete =
+    mode === "login"
+      ? "current-password"
+      : "new-password";
+
+  $("authMessage").textContent = "";
+
+}
+
+function togglePassword() {
+
+  $("password").type =
+    $("password").type === "password"
+      ? "text" : "password";
+
+}
+
+$("authForm").addEventListener(
+  "submit",
+  async event => {
+
+    event.preventDefault();
+
+    if (
+      authBusy ||
+      !requireDatabase()
+    ) return;
+
+    const email = $("email").value.trim();
+
+    const password = $("password").value;
+
+    if (password.length < 8) {
+
+      $("authMessage").textContent =
+        "Парол бояд камаш 8 аломат бошад.";
+
+      return;
+
+    }
+
+    authBusy = true;
+
+    $("authSubmit").disabled = true;
+    $("loginTab").disabled = true;
+    $("registerTab").disabled = true;
+
+    $("authMessage").textContent =
+      "Ирсоли дархост ба сервер...";
+
+    try {
+
+      let result;
+
+      if (authMode === "register") {
+
+        result = await db.auth.signUp({
+          email,
+          password
+        });
+
+      } else {
+
+        result =
+          await db.auth.signInWithPassword({
+            email,
+            password
+          });
+
+      }
+
+      if (result.error) {
+        throw result.error;
+      }
+
+      $("password").value = "";
+
+      if (result.data.session) {
+
+        applySession(result.data.session);
+
+        $("authMessage").textContent = "";
+
+        showToast(
+          "Ба аккаунт ворид шудед."
+        );
+
+      } else {
+
+        $("authMessage").textContent =
+
+          "Агар бақайдгирӣ қабул шуда бошад, " +
+          "почтаи электронии худро барои " +
+          "тасдиқи аккаунт санҷед.";
+
+        $("authMessage").style.color =
+          "#4ade80";
+
+      }
+
+    } catch (error) {
+
+      $("authMessage").textContent =
+        errorMessage(error);
+
+      $("authMessage").style.color =
+        "#fb7185";
+
+    } finally {
+
+      authBusy = false;
+
+      $("authSubmit").disabled = false;
+      $("loginTab").disabled = false;
+      $("registerTab").disabled = false;
+
+    }
+
+  }
+);
+
+/* =================================
+   13. ПРОФИЛ
+================================= */
+
+async function loadProfile() {
+
+  if (!currentUser || !db) return;
+
+  const uid = currentUser.id;
+
+  const {data,error} =
+    await db.from("profiles")
+
+      .select("display_name")
+
+      .eq("id",uid)
+
+      .single();
+
+  if (currentUser?.id !== uid) return;
+
+  if (error) {
+
+    showToast(errorMessage(error));
+
+    return;
+
+  }
+
+  $("displayName").value =
+    data.display_name || "Wolf Player";
+
+}
+
+$("profileForm").addEventListener(
+  "submit",
+  async event => {
+
+    event.preventDefault();
+
+    if (!currentUser || !db) return;
+
+    const uid = currentUser.id;
+
+    const name =
+      $("displayName").value.trim();
+
+    if (!name || name.length > 60) {
+
+      showToast("Номи дуруст ворид кунед.");
+
+      return;
+
+    }
+
+    $("saveProfileButton").disabled = true;
+
+    try {
+
+      const {error} =
+        await db.from("profiles")
+
+          .update({
+            display_name:name
+          })
+
+          .eq("id",uid);
+
+      if (error) throw error;
+
+      if (currentUser?.id === uid) {
+
+        showToast(
+          "Профил дар сервер нигоҳ дошта шуд."
+        );
+
+      }
+
+    } catch (error) {
+
+      showToast(errorMessage(error));
+
+    } finally {
+
+      $("saveProfileButton").disabled = false;
+
+    }
+
+  }
+);
+
+async function logout() {
+
+  if (!db) return;
+
+  $("logoutButton").disabled = true;
+
+  try {
+
+    const {error} =
+      await db.auth.signOut();
+
+    if (error) throw error;
+
+    applySession(null);
+
+    clearCheckout();
+
+    returnAfterAuth = false;
+
+    $("email").value = "";
+    $("password").value = "";
+    $("authMessage").textContent = "";
+
+    showProfile();
+
+    showToast("Аз аккаунт баромадед.");
+
+  } catch (error) {
+
+    showToast(errorMessage(error));
+
+  } finally {
+
+    $("logoutButton").disabled = false;
+
+  }
+
+}
+
+/* =================================
+   14. ҚОИДАҲОИ ID
+================================= */
+
+const playerRules = {
+
+  numeric: {
+    label:"ID-и бозингар",
+    sample:"1234567890",
+    pattern:/^\d{5,20}$/,
+    mode:"numeric"
+  },
+
+  username: {
+    label:"Номи аккаунти намунавӣ",
+    sample:"WolfPlayer123",
+    pattern:/^[A-Za-z0-9_. -]{3,30}$/,
+    mode:"text"
+  },
+
+  tag: {
+    label:"Player Tag",
+    sample:"#ABC123",
+    pattern:/^#?[A-Za-z0-9]{3,15}$/,
+    mode:"text"
+  },
+
+  riot: {
+    label:"Riot ID",
+    sample:"WolfPlayer#1234",
+    pattern:/^[A-Za-z0-9_ -]{3,24}#[A-Za-z0-9]{2,5}$/,
+    mode:"text"
+  }
+
+};
+
+const serverRules = {
+
+  numeric: {
+    label:"Zone ID / Server ID",
+    sample:"1234",
+    pattern:/^\d{1,10}$/,
+    mode:"numeric"
+  },
+
+  region: {
+    label:"Сервер / минтақа",
+    sample:"Europe",
+    pattern:/^[A-Za-z0-9_ -]{2,25}$/,
+    mode:"text"
+  }
+
+};
+
+function validateField(id,statusId,rule) {
+
+  const input = $(id);
+
+  const value = input.value.trim();
+
+  const valid =
+    Boolean(rule && rule.pattern.test(value));
+
+  input.classList.toggle(
+    "valid",valid
+  );
+
+  input.classList.toggle(
+    "invalid",Boolean(value) && !valid
+  );
+
+  input.setAttribute(
+    "aria-invalid",
+    String(Boolean(value) && !valid)
+  );
+
+  $(statusId).textContent =
+    !value
+      ? ""
+      : valid
+        ? "✓ Шакли маълумот дуруст аст."
+        : "Шакли нодуруст. Мисол: " +
+          (rule?.sample || "");
+
+  $(statusId).style.color =
+    valid ? "#4ade80" : "#fb7185";
+
+  return valid;
+
+}
+
+function validateAccount() {
+
+  if (!currentGame) return false;
+
+  const player = validateField(
+
+    "playerId",
+    "playerStatus",
+    playerRules[currentGame.account_type]
+
+  );
+
+  const server =
+    currentGame.server_type === "none"
+
+      ? true
+
+      : validateField(
+          "serverId",
+          "serverFieldStatus",
+          serverRules[currentGame.server_type]
+        );
+
+  return player && server;
+
+}
+
+/* =================================
+   15. КУШОДАНИ ХАРИД
+================================= */
+
+function selectGame(id) {
+
+  if (orderBusy) return;
+
+  const game = games.find(
+    item => item.id === id
+  );
+
+  if (!game) {
+
+    showToast("Бозӣ дастрас нест.");
+
+    return;
+
+  }
+
+  if (activePage === "homePage") {
+
+    catalogScroll = window.scrollY;
+
+  }
+
+  closeAllDialogs();
+
+  clearCheckout();
+
+  currentGame = game;
+
+  $("checkoutName").textContent =
+    game.name;
+
+  $("checkoutIcon").textContent =
+    game.icon;
+
+  $("checkoutHero").style.background =
+    "linear-gradient(135deg,#111827," +
+    safeColor(game.color) + ")";
+
+  $("checkoutDescription").textContent =
+    getPackages(id).length +
+    " бастаи " + game.currency;
+
+  const rule =
+    playerRules[game.account_type];
+
+  $("playerLabel").textContent =
+    rule.label;
+
+  $("playerId").placeholder =
+    rule.sample;
+
+  $("playerId").inputMode =
+    rule.mode;
+
+  const server =
+    serverRules[game.server_type];
+
+  $("serverField").hidden = !server;
+
+  $("serverId").disabled = !server;
+
+  if (server) {
+
+    $("serverLabel").textContent =
+      server.label;
+
+    $("serverId").placeholder =
+      server.sample;
+
+    $("serverId").inputMode =
+      server.mode;
+
+  }
+
+  renderPackages();
+
+  switchPage("checkoutPage","navGames");
+
+  updateSummary();
+
+  $("checkoutName").focus({
+    preventScroll:true
+  });
+
+}
+
+function fillDemoData() {
+
+  if (!currentGame) return;
+
+  $("playerId").value =
+    playerRules[
+      currentGame.account_type
+    ].sample;
+
+  $("serverId").value =
+    serverRules[
+      currentGame.server_type
+    ]?.sample || "";
+
+  checkoutChanged();
+
+}
+
+function renderPackages() {
+
+  $("packages").innerHTML = "";
+
+  if (!currentGame) return;
+
+  getPackages(currentGame.id)
+    .forEach(pack => {
+
+      const button =
+        document.createElement("button");
+
+      button.type = "button";
+
+      button.className =
+        "package" +
+        (
+          selectedPackage?.id === pack.id
+            ? " selected" : ""
+        );
+
+      button.setAttribute(
+        "aria-pressed",
+        String(
+          selectedPackage?.id === pack.id
+        )
+      );
+
+      button.innerHTML = `
+
+        <span class="package-icon">
+          ${esc(currentGame.icon)}
+        </span>
+
+        <span class="package-amount">
+          ${esc(pack.amount)}
+        </span>
+
+        <span class="muted small">
+          ${esc(currentGame.currency)}
+        </span>
+
+        <div class="package-price">
+          ${money(pack.price)}
+        </div>
+
+      `;
+
+      button.onclick = () => {
+
+        selectedPackage = pack;
+
+        renderPackages();
+
+        checkoutChanged();
+
+      };
+
+      $("packages").appendChild(button);
+
+    });
+
+}
+
+function checkoutChanged() {
+
+  pendingOrder = null;
+
+  $("agreement").checked = false;
+
+  updateSummary();
+
+}
+
+function updateSummary() {
+
+  if (!currentGame) {
+
+    $("confirmButton").disabled = true;
+
+    return;
+
+  }
+
+  const price =
+    selectedPackage?.price || 0;
+
+  $("checkoutSummary").innerHTML =
+
+    row("Бозӣ",currentGame.name) +
+
+    row(
+      "ID",
+      $("playerId").value.trim() || "—"
+    ) +
+
+    (
+      currentGame.server_type !== "none"
+
+        ? row(
+            "Сервер",
+            $("serverId").value.trim() || "—"
+          )
+
+        : ""
+    ) +
+
+    row(
+      "Баста",
+      selectedPackage
+        ? selectedPackage.amount + " " +
+          currentGame.currency
+        : "Интихоб нашудааст"
+    ) +
+
+    row("Нархи баста",money(price)) +
+
+    row("Комиссия",money(0));
+
+  $("totalPrice").textContent =
+    money(price);
+
+  const valid = validateAccount();
+
+  $("confirmButton").disabled = !(
+
+    currentUser &&
+    selectedPackage &&
+    valid &&
+    $("agreement").checked &&
+    !orderBusy
+
+  );
+
+}
+
+function clearCheckout() {
+
+  $("checkoutForm").reset();
+
+  $("playerId").value = "";
+  $("serverId").value = "";
+
+  ["playerId","serverId"].forEach(id => {
+
+    $(id).classList.remove(
+      "valid","invalid"
+    );
+
+  });
+
+  $("playerStatus").textContent = "";
+
+  $("serverFieldStatus").textContent = "";
+
+  $("packages").innerHTML = "";
+
+  $("checkoutSummary").innerHTML = "";
+
+  $("reviewReceipt").innerHTML = "";
+
+  $("totalPrice").textContent = money(0);
+
+  $("confirmButton").disabled = true;
+
+  currentGame = null;
+  selectedPackage = null;
+  pendingOrder = null;
+  returnAfterAuth = false;
+
+}
+
+/* =================================
+   16. ПЕШНАМОИШИ ФАРМОИШ
+================================= */
+
+$("checkoutForm").addEventListener(
+  "submit",
+  event => {
+
+    event.preventDefault();
+
+    if (
+
+      !currentGame ||
+      !currentUser ||
+      !selectedPackage ||
+      !validateAccount() ||
+      !$("agreement").checked ||
+      orderBusy
+
+    ) return;
+
+    pendingOrder = {
+
+      userId:currentUser.id,
+
+      packageId:selectedPackage.id,
+
+      playerId:$("playerId").value.trim(),
+
+      serverId:
+
+        currentGame.server_type === "none"
+
+          ? ""
+
+          : $("serverId").value.trim()
+
+    };
+
+    $("reviewReceipt").innerHTML =
+      $("checkoutSummary").innerHTML +
+
+      row(
+        "Ҳамагӣ",
+        money(selectedPackage.price)
+      );
+
+    openDialog("reviewModal");
+
+  }
+);
+
+/* =================================
+   17. САБТИ ФАРМОИШ ДАР СЕРВЕР
+================================= */
+
+async function createOrder() {
+
+  if (
+
+    !db ||
+    !currentUser ||
+    !pendingOrder ||
+    orderBusy ||
+    !$("reviewModal").open ||
+    pendingOrder.userId !== currentUser.id
+
+  ) return;
+
+  const request = {...pendingOrder};
+
+  orderBusy = true;
+
+  $("finalConfirm").disabled = true;
+
+  $("closeReview").disabled = true;
+
+  $("finalConfirm").textContent =
+    "Сабт дар сервер...";
+
+  let createdId = null;
+
+  try {
+
+    const {data,error} =
+      await db.rpc("create_wolf_order",{
+
+        p_package_id:request.packageId,
+
+        p_player_id:request.playerId,
+
+        p_server_id:request.serverId
+
+      });
+
+    if (error) throw error;
+
+    createdId = data;
+
+    pendingOrder = null;
+
+    if (
+      currentUser?.id !== request.userId
+    ) return;
+
+    const result =
+      await db.from("orders")
+
+        .select("*")
+
+        .eq("id",createdId)
+
+        .single();
+
+    if (
+      currentUser?.id !== request.userId
+    ) return;
+
+    orderBusy = false;
+
+    closeDialog("reviewModal");
+
+    clearCheckout();
+
+    if (result.error) {
+
+      await showOrders();
+
+      showToast(
+
+        "Фармоиш сабт шуд, аммо расид " +
+        "бор нашуд. Фармоишҳоро навсозӣ кунед."
+
+      );
+
+      return;
+
+    }
+
+    const order = result.data;
+
+    $("successReceipt").innerHTML =
+
+      row(
+        "Рақами фармоиш",
+        order.order_number
+      ) +
+
+      row("Бозӣ",order.game_name) +
+
+      row(
+        "Баста",
+        order.amount + " " +
+        order.currency
+      ) +
+
+      row(
+        "Маблағи намунавӣ",
+        money(order.total)
+      ) +
+
+      row("Ситонидашуда",money(0)) +
+
+      row(
+        "Ҳолат",
+        statusNames[order.status]
+      );
+
+    openDialog("successModal");
+
+  } catch (error) {
+
+    if (createdId) {
+
+      pendingOrder = null;
+
+      orderBusy = false;
+
+      await showOrders();
+
+      showToast(
+        "Фармоиш сабт шуд. Рӯйхатро санҷед."
+      );
+
+    } else {
+
+      pendingOrder = null;
+
+      $("agreement").checked = false;
+
+      orderBusy = false;
+
+      closeDialog("reviewModal");
+
+      showToast(
+
+        errorMessage(error) +
+        " Пеш аз такрор рӯйхати " +
+        "фармоишҳоро санҷед."
+
+      );
+
+    }
+
+  } finally {
+
+    orderBusy = false;
+
+    $("finalConfirm").disabled = false;
+
+    $("closeReview").disabled = false;
+
+    $("finalConfirm").textContent =
+      "✓ Сабт дар сервер";
+
+    updateSummary();
+
+  }
+
+}
+
+/* =================================
+   18. БОРГИРИИ ФАРМОИШҲО
+================================= */
+
+async function loadOrders() {
+
+  if (!currentUser || !db) return;
+
+  const uid = currentUser.id;
+
+  const version = ++orderLoadVersion;
+
+  $("ordersLoading").hidden = false;
+
+  $("ordersLoading").textContent =
+    "Боргирии фармоишҳо...";
+
+  $("ordersEmpty").hidden = true;
+
+  $("ordersList").innerHTML = "";
+
+  try {
+
+    const {data,error} =
+      await db.from("orders")
+
+        .select("*")
+
+        .eq("user_id",uid)
+
+        .order("created_at",{
+          ascending:false
+        });
+
+    if (
+
+      currentUser?.id !== uid ||
+      orderLoadVersion !== version
+
+    ) return;
+
+    if (error) throw error;
+
+    orders = data || [];
+
+    $("ordersLoading").hidden = true;
+
+    renderOrders();
+
+  } catch (error) {
+
+    if (
+
+      currentUser?.id !== uid ||
+      orderLoadVersion !== version
+
+    ) return;
+
+    orders = [];
+
+    renderOrders();
+
+    $("ordersEmpty").hidden = true;
+
+    $("ordersLoading").hidden = false;
+
+    $("ordersLoading").textContent =
+      "Хатои боргирӣ: " +
+      errorMessage(error);
+
+  }
+
+}
+
+/* =================================
+   19. НАМОИШИ ФАРМОИШҲО
+================================= */
+
+function renderOrders() {
+
+  const query = $("orderSearch").value
+    .trim().toLowerCase();
+
+  const filter = $("orderFilter").value;
+
+  const sort = $("orderSort").value;
+
+  let list = orders.filter(order => {
+
+    const text = [
+
+      order.order_number,
+      order.game_name,
+      order.player_id
+
+    ].join(" ").toLowerCase();
+
+    return (
+
+      text.includes(query) &&
+
+      (
+        filter === "all" ||
+        order.status === filter
+      )
+
+    );
+
+  });
+
+  if (sort === "oldest") {
+
+    list.sort((a,b) =>
+      Date.parse(a.created_at) -
+      Date.parse(b.created_at)
+    );
+
+  } else if (sort === "expensive") {
+
+    list.sort((a,b) =>
+      Number(b.total) - Number(a.total)
+    );
+
+  } else if (sort === "cheap") {
+
+    list.sort((a,b) =>
+      Number(a.total) - Number(b.total)
+    );
+
+  } else {
+
+    list.sort((a,b) =>
+      Date.parse(b.created_at) -
+      Date.parse(a.created_at)
+    );
+
+  }
+
+  $("orderStats").innerHTML = [
+
+    ["Ҳамагӣ",orders.length],
+
+    ...Object.entries(statusNames)
+      .map(([id,name]) => [
+
+        name,
+
+        orders.filter(
+          o => o.status === id
+        ).length
+
+      ])
+
+  ].map(([name,value]) => `
+
+    <div class="stat">
+
+      <strong>${value}</strong>
+
+      <span>${esc(name)}</span>
+
+    </div>
+
+  `).join("");
+
+  const total = orders
+
+    .filter(o => o.status !== "cancelled")
+
+    .reduce(
+      (sum,o) =>
+        sum + Math.round(
+          Number(o.total) * 100
+        ),
+      0
+    ) / 100;
+
+  $("orderTotal").textContent =
+    money(total);
+
+  $("ordersList").innerHTML = "";
+
+  list.forEach(order => {
+
+    const game = games.find(
+      g => g.id === order.game_id
+    );
+
+    const card =
+      document.createElement("article");
+
+    card.className = "order-card";
+
+    card.innerHTML = `
+
+      <div class="order-head">
+
+        <div class="order-icon">
+          ${esc(game?.icon || "📦")}
+        </div>
+
+        <div class="order-info">
+
+          <h3>${esc(order.game_name)}</h3>
+
+          <p class="muted small">
+
+            ${esc(order.amount)}
+            ${esc(order.currency)}
+
+          </p>
+
+        </div>
+
+        <strong style="color:#22d3ee">
+
+          ${money(order.total)}
+
+        </strong>
+
+      </div>
+
+      <hr>
+
+      <div class="order-code">
+
+        ${esc(order.order_number)}
+
+      </div>
+
+      ${statusHTML(order.status)}
+
+      <p class="muted small"
+        style="margin-top:10px">
+
+        ${esc(formatDate(order.created_at))}
+        (UTC+5)
+
+      </p>
+
+      <div class="order-actions">
+
+        <button class="primary details">
+
+          Тафсилот
+
+        </button>
+
+        <button class="secondary copy">
+
+          📋 Рақам
+
+        </button>
+
+      </div>
+
+    `;
+
+    card.querySelector(".details")
+      .onclick = () =>
+        showOrderDetails(order.id);
+
+    card.querySelector(".copy")
+      .onclick = () =>
+        copyText(order.order_number);
+
+    $("ordersList").appendChild(card);
+
+  });
+
+  $("ordersEmpty").hidden =
+    list.length !== 0;
+
+}
+
+function clearOrderSearch() {
+
+  $("orderSearch").value = "";
+
+  renderOrders();
+
+}
+
+function resetOrderFilters() {
+
+  $("orderSearch").value = "";
+  $("orderFilter").value = "all";
+  $("orderSort").value = "newest";
+
+  renderOrders();
+
+}
+
+/* =================================
+   20. ТАФСИЛОТИ ФАРМОИШ
+================================= */
+
+function activeOrder() {
+
+  return orders.find(
+    o => o.id === activeOrderId
+  );
+
+}
+
+function showOrderDetails(id) {
+
+  activeOrderId = id;
+
+  const order = activeOrder();
+
+  if (!order) return;
+
+  $("detailsTitle").textContent =
+    order.game_name;
+
+  $("detailsReceipt").innerHTML =
+
+    row("Рақам",order.order_number) +
+
+    row("ID",order.player_id) +
+
+    (
+      order.server_id
+
+        ? row("Сервер",order.server_id)
+
+        : ""
+    ) +
+
+    row(
+      "Баста",
+      order.amount + " " +
+      order.currency
+    ) +
+
+    row("Маблағ",money(order.total)) +
+
+    row("Ситонидашуда",money(0)) +
+
+    row(
+      "Сана",
+      formatDate(order.created_at)
+    ) +
+
+    statusHTML(order.status);
+
+  $("orderTimeline").innerHTML =
+
+    (
+      Array.isArray(order.history)
+        ? order.history : []
+    ).map(item => `
+
+      <div class="timeline-item">
+
+        <strong>
+          ${esc(
+            statusNames[item.status]
+            || "Номаълум"
+          )}
+        </strong>
+
+        <p class="muted small">
+
+          ${esc(formatDate(item.time))}
+
+        </p>
+
+      </div>
+
+    `).join("");
+
+  $("cancelButton").hidden =
+    order.status !== "pending";
+
+  openDialog("detailsModal");
+
+}
+
+/* =================================
+   21. БЕКОР КАРДАНИ ФАРМОИШ
+================================= */
+
+async function cancelOrder() {
+
+  const order = activeOrder();
+
+  if (
+
+    !order ||
+    !currentUser ||
+    order.status !== "pending" ||
+    $("cancelButton").disabled
+
+  ) return;
+
+  if (!window.confirm(
+    "Фармоиши санҷишӣ бекор шавад?"
+  )) return;
+
+  const id = order.id;
+  const uid = currentUser.id;
+
+  $("cancelButton").disabled = true;
+
+  try {
+
+    const {data,error} =
+      await db.rpc("cancel_wolf_order",{
+
+        p_order_id:id
+
+      });
+
+    if (error) throw error;
+
+    if (currentUser?.id !== uid) return;
+
+    await loadOrders();
+
+    if (!data) {
+
+      showToast(
+        "Бекоркунӣ иҷозат дода нашуд."
+      );
+
+    } else {
+
+      showToast(
+        "Фармоиш дар сервер бекор шуд."
+      );
+
+    }
+
+    if (orders.some(o => o.id === id)) {
+
+      showOrderDetails(id);
+
+    } else {
+
+      closeDialog("detailsModal");
+
+    }
+
+  } catch (error) {
+
+    showToast(errorMessage(error));
+
+  } finally {
+
+    $("cancelButton").disabled = false;
+
+  }
+
+}
+
+/* =================================
+   22. ТАКРОРИ ФАРМОИШ
+================================= */
+
+function repeatOrder() {
+
+  const order = activeOrder();
+
+  if (!order) return;
+
+  selectGame(order.game_id);
+
+  if (currentGame?.id !== order.game_id) {
+
+    showToast("Бозӣ ҳоло дастрас нест.");
+
+    return;
+
+  }
+
+  $("playerId").value =
+    order.player_id;
+
+  $("serverId").value =
+    currentGame.server_type === "none"
+      ? ""
+      : order.server_id;
+
+  selectedPackage =
+    getPackages(order.game_id)
+      .find(
+        p => p.amount === order.amount
+      ) || null;
+
+  renderPackages();
+
+  checkoutChanged();
+
+  showToast(
+
+    "Баста ва нархи ҷориро " +
+    "аз нав санҷед."
+
+  );
+
+}
+
+/* =================================
+   23. НУСХАБАРДОРӢ
+================================= */
+
+async function copyText(text) {
+
+  try {
+
+    await navigator.clipboard.writeText(
+      text
+    );
+
+    showToast("Рақам нусхабардорӣ шуд.");
+
+  } catch {
+
+    window.prompt(
+      "Рақамро дастӣ нусхабардорӣ кунед:",
+      text
+    );
+
+  }
+
+}
+
+function copyOrderNumber() {
+
+  const order = activeOrder();
+
+  if (order) {
+    copyText(order.order_number);
+  }
+
+}
+
+/* =================================
+   24. НАВИГАТСИЯ
+================================= */
+
+function setNav(id) {
+
+  document.querySelectorAll(".nav-btn")
+    .forEach(button => {
+
+      const active = button.id === id;
+
+      button.classList.toggle(
+        "active",active
+      );
+
+      if (active) {
+
+        button.setAttribute(
+          "aria-current","page"
+        );
+
+      } else {
+
+        button.removeAttribute(
+          "aria-current"
+        );
+
+      }
+
+    });
+
+}
+
+function switchPage(page,nav) {
+
+  closeAllDialogs();
+
+  [
+
+    "homePage",
+    "checkoutPage",
+    "ordersPage",
+    "profilePage"
+
+  ].forEach(id => {
+
+    $(id).hidden = id !== page;
+
+  });
+
+  activePage = page;
+
+  setNav(nav);
+
+  window.scrollTo({
+    top:0,
+    behavior:"instant"
+  });
+
+  startSlides();
+
+}
+
+function goHome() {
+
+  if (orderBusy) return;
+
+  clearCheckout();
+
+  resetFilters();
+
+  switchPage("homePage","navHome");
+
+}
+
+function goToGames() {
+
+  if (orderBusy) return;
+
+  clearCheckout();
+
+  resetFilters();
+
+  switchPage("homePage","navGames");
+
+  $("catalog").scrollIntoView({
+
+    behavior:motion.matches
+      ? "auto" : "smooth"
+
+  });
+
+}
+
+function backToCatalog() {
+
+  if (orderBusy) return;
+
+  clearCheckout();
+
+  switchPage(
+
+    "homePage",
+
+    favoritesOnly
+      ? "navFavorites" : "navGames"
+
+  );
+
+  renderGames();
+
+  window.scrollTo({
+    top:catalogScroll,
+    behavior:"instant"
+  });
+
+}
+
+function showFavorites() {
+
+  if (orderBusy) return;
+
+  clearCheckout();
+
+  resetFilters();
+
+  favoritesOnly = true;
+
+  renderGames();
+
+  switchPage(
+    "homePage","navFavorites"
+  );
+
+  $("catalog").scrollIntoView({
+
+    behavior:motion.matches
+      ? "auto" : "smooth"
+
+  });
+
+}
+
+async function showOrders() {
+
+  if (orderBusy) return;
+
+  clearCheckout();
+
+  switchPage("ordersPage","navOrders");
+
+  $("ordersGuest").hidden =
+    Boolean(currentUser);
+
+  $("ordersContent").hidden =
+    !currentUser;
+
+  if (currentUser) {
+
+    resetOrderFilters();
+
+    await loadOrders();
+
+  }
+
+}
+
+function showProfile(fromCheckout=false) {
+
+  if (orderBusy) return;
+
+  if (fromCheckout && currentGame) {
+
+    returnAfterAuth = true;
+
+  } else {
+
+    clearCheckout();
+
+  }
+
+  switchPage(
+    "profilePage","navProfile"
+  );
+
+  $("guestProfile").hidden =
+    Boolean(currentUser);
+
+  $("userProfile").hidden =
+    !currentUser;
+
+  $("returnCheckoutButton").hidden =
+    !(
+      currentUser &&
+      returnAfterAuth &&
+      currentGame
+    );
+
+  if (currentUser) {
+
+    loadProfile();
+
+  }
+
+}
+
+function returnToCheckout() {
+
+  if (!currentGame) return;
+
+  returnAfterAuth = false;
+
+  switchPage(
+    "checkoutPage","navGames"
+  );
+
+  updateSummary();
+
+}
+
+/* =================================
+   25. ДАСТГИРӢ
+================================= */
+
+function showSupport() {
+
+  showInfo(
+
+    "Дастгирии WOLF Store",
+
+    "Версияи санҷишии серверӣ.\n\n" +
+
+    "Пардохт ва интиқоли маҳсулоти " +
+    "воқеӣ ҳанӯз фаъол нестанд."
+
+  );
+
+}
+
+function showAbout() {
+
+  showInfo(
+
+    "Дар бораи WOLF Store",
+
+    "WOLF Store — маҳсулоти дуюми " +
+    "WOLF TECH.\n\n" +
+
+    "Версияи 0.0.6 Alpha.\n" +
+
+    games.length + " бозӣ.\n" +
+
+    allPackages.length +
+    " бастаи намунавӣ.\n\n" +
+
+    "Supabase Auth, PostgreSQL, " +
+    "RLS ва API-и серверӣ."
+
+  );
+
+}
+
+/* =================================
+   26. ОҒОЗИ БАРНОМА
+================================= */
+
+initialize();
+
+startSlides();
+
+</script>
+
+</body>
+</html>
