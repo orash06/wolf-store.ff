@@ -5419,45 +5419,8 @@ function showAbout() {
 /* =================================
    26. ОҒОЗИ БАРНОМА
 ================================= */
-// Версияи намоишии GitHub Pages
-
-function showProfile() {
-  showInfo(
-    "WOLF Account",
-    "Бақайдгирӣ ва воридшавӣ дар версияи намоишӣ ғайрифаъоланд."
-  );
-}
-
-function showOrders() {
-  showInfo(
-    "Фармоишҳо",
-    "Фармоишҳои воқеӣ ҳоло дастрас нестанд."
-  );
-}
-
-function selectGame(id) {
-  const game = games.find(g => g.id === id);
-
-  if (!game) {
-    showToast("Каталог ҳоло дастрас нест.");
-    return;
-  }
-
-  const list = getPackages(id);
-
-  const text = list.map(pack =>
-    pack.amount + " " +
-    game.currency + " — " +
-    money(pack.price)
-  ).join("\n");
-
-  showInfo(
-    game.name,
-    "Бастаҳои намунавӣ\n\n" +
-    text +
-    "\n\nХариди воқеӣ дастрас нест."
-  );
-}
+// Версияи намоишии GitHub Pages //
+  
 initialize();
 
 startSlides();
