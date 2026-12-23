@@ -3113,7 +3113,7 @@ async function loadCatalog() {
       throw packagesResult.error;
     }
 
-    games = gamesResult.data || [];
+    games = (gamesResult.data || []).map(normalizeGame);
 
     allPackages = packagesResult.data || [];
 
@@ -4050,6 +4050,20 @@ const serverRules = {
 
 };
 
+function normalizeGame(game) {
+  const type = value => String(value ?? "").trim().toLowerCase();
+  const account = type(game.account_type ?? game.accountType ?? game.player_type);
+  const server = type(game.server_type ?? game.serverType);
+  const isFreeFire = type(game.name) === "free fire" || game.id === "freefire";
+  return {
+    ...game,
+    account_type: Object.hasOwn(playerRules, account) ? account :
+      isFreeFire ? "numeric" : "unknown",
+    server_type: ["none", "numeric", "region"].includes(server) ? server :
+      isFreeFire && !server ? "none" : "unknown"
+  };
+}
+
 function validateField(id,statusId,rule) {
 
   const input = $(id);
@@ -4161,7 +4175,15 @@ function selectGame(id) {
     " бастаи " + game.currency;
 
   const rule =
-    playerRules[game.account_type];
+    playerRules[game.account_type] || {
+      label:"Навъи ҳисоби бозӣ муайян нашуд",
+      sample:"",
+      mode:"text"
+    };
+
+  if (game.account_type === "unknown" || game.server_type === "unknown") {
+    showToast("Бастаҳо барои дидан дастрасанд. Танзимоти фармоиш нопурра аст.");
+  }
 
   $("playerLabel").textContent =
     rule.label;
@@ -4211,7 +4233,7 @@ function fillDemoData() {
   $("playerId").value =
     playerRules[
       currentGame.account_type
-    ].sample;
+    ]?.sample || "";
 
   $("serverId").value =
     serverRules[
