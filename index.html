@@ -8,6 +8,9 @@
 content="width=device-width, initial-scale=1.0">
 
 <meta name="theme-color" content="#080e1c">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/wolf-192.png">
+<link rel="apple-touch-icon" href="./icons/wolf-192.png">
 
 <title>WOLF Store | WOLF TECH</title>
 
@@ -1564,7 +1567,7 @@ footer {
   </button>
 
   <p class="muted small">
-    WOLF Store 0.1.8
+    WOLF Store 0.1.9
   </p>
 
 </dialog>
@@ -1694,6 +1697,13 @@ footer {
     </div>
 
   </div>
+
+  <section id="installPanel" class="panel" aria-labelledby="installTitle">
+    <h2 id="installTitle">📲 WOLF Store дар телефон</h2>
+    <p class="muted small">Сомонаро мисли барнома ба экрани асосии Android илова кунед.</p>
+    <button id="installWolfButton" class="primary full" style="margin-top:12px" onclick="installWolf()">Насб кардани WOLF Store</button>
+    <p id="installHelp" class="small" role="status" hidden style="margin-top:9px"></p>
+  </section>
 
   <section id="freeFirePreview" class="panel" aria-labelledby="freeFirePreviewTitle" hidden>
     <h2 id="freeFirePreviewTitle">💎 Нархномаи Free Fire</h2>
@@ -2596,7 +2606,7 @@ footer {
 
   <p>Маҳсулоти WOLF TECH</p>
 
-  <p>Версияи 0.1.8</p>
+  <p>Версияи 0.1.9</p>
 
   <p>Supabase • PostgreSQL • Auth • RLS</p>
 
@@ -5500,7 +5510,7 @@ function showAbout() {
     "WOLF Store — маҳсулоти дуюми " +
     "WOLF TECH.\n\n" +
 
-    "Версияи 0.1.8.\n" +
+    "Версияи 0.1.9.\n" +
 
     games.length + " бозӣ.\n" +
 
@@ -5671,6 +5681,41 @@ function wsExport(){
   a.download="wolf-sales-500.csv";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000);
 }
 
+// PWA install prompt is invoked only when the user presses the button.
+let deferredInstall = null;
+const standaloneDisplay=window.matchMedia("(display-mode: standalone)");
+function syncInstallPanel(){
+  $("installPanel").hidden=standaloneDisplay.matches || window.navigator.standalone===true;
+}
+window.addEventListener("beforeinstallprompt",event=>{
+  event.preventDefault();
+  deferredInstall=event;
+});
+window.addEventListener("appinstalled",()=>{
+  deferredInstall=null;$("installPanel").hidden=true;
+});
+if(standaloneDisplay.addEventListener)standaloneDisplay.addEventListener("change",syncInstallPanel);
+syncInstallPanel();
+async function installWolf(){
+  const hint=$("installHelp");
+  hint.hidden=false;
+  if(!deferredInstall){
+    hint.textContent="Дар Chrome менюи ⋮-ро кушоед ва Install app / Илова ба экрани асосиро интихоб кунед. Агар ин интихоб набошад, сомонаро дар Chrome кушоед.";
+    return;
+  }
+  try{
+    const prompt=deferredInstall;deferredInstall=null;
+    await prompt.prompt();
+    const choice=await prompt.userChoice;
+    hint.textContent=choice.outcome==="accepted"?"Насб дархост шуд.":"Шумо метавонед баъдтар насб кунед.";
+  }catch{hint.textContent="Менюи Chrome ⋮ → Install app / Илова ба экрани асосӣ."}
+}
+if("serviceWorker" in navigator && window.isSecureContext){
+  window.addEventListener("load",()=>{
+    navigator.serviceWorker.register("./sw.js",{scope:"./",updateViaCache:"none"})
+      .catch(error=>console.warn("WOLF Store offline setup",error));
+  });
+}
 initialize();
 
 startSlides();
