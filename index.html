@@ -169,6 +169,7 @@ h1, h2, h3, p {
   background: var(--surface2);
   border-radius: 12px;
 }
+#freeFirePreview h3 { margin: 18px 0 12px; font-size: 16px; }
 .preview-prices dt { color: var(--text); font-weight: bold; }
 .preview-prices dd { color: var(--light); font-size: 18px; font-weight: bold; margin: 0; }
 
@@ -1501,7 +1502,7 @@ footer {
 <div style="display:flex;gap:6px;flex-wrap:wrap;margin:14px 0">
 <button class="secondary" onclick="wsRefresh()">Навсозӣ</button><button class="secondary" onclick="wsExport()">Ҳисоботи CSV</button></div>
 <select class="input" aria-label="Бахши идоракунӣ" id="wsTab" onchange="document.getElementById('wsFind').value='';wsRender()">
-<option value="sales">Фармоишҳо • 500 охирин</option><option value="items">Нарх ва захира</option><option value="new">Иловаи бозӣ ё баста</option><option value="clients">Муштариён • 500 охирин</option><option value="log">Амалҳо • 100 охирин</option></select>
+<option value="sales">Фармоишҳо • 500 охирин</option><option value="items">Нарх ва захираи фурӯш</option><option value="basePrices">Нархи намоишии бозиҳо</option><option value="extras">Free Fire • Ваучер ва Level Up</option><option value="new">Иловаи бозӣ ё баста</option><option value="clients">Муштариён • 500 охирин</option><option value="log">Амалҳо • 100 охирин</option></select>
 <input id="wsFind" type="search" class="input" style="margin:10px 0" placeholder="Ҷустуҷӯ…" aria-label="Ҷустуҷӯ дар панел" oninput="wsRender()">
 <p id="wsMsg" role="status"></p><div id="wsList"></div></dialog>
 <dialog id="menu"
@@ -1563,7 +1564,7 @@ footer {
   </button>
 
   <p class="muted small">
-    WOLF Store 0.1.7
+    WOLF Store 0.1.8
   </p>
 
 </dialog>
@@ -1617,7 +1618,7 @@ footer {
         <p>Бастаҳои алмос.</p>
 
         <button class="primary"
-          onclick="selectGame('freefire')">
+          onclick="openFreeFire()">
 
           Интихоби баста →
 
@@ -1696,8 +1697,17 @@ footer {
 
   <section id="freeFirePreview" class="panel" aria-labelledby="freeFirePreviewTitle" hidden>
     <h2 id="freeFirePreviewTitle">💎 Нархномаи Free Fire</h2>
-    <p class="notice">Нархҳои нақшавӣ барои шиносоӣ. Ҳоло фурӯш оғоз нашудааст; фармоиш ва пардохт имкон надоранд.</p>
+    <p class="notice">Ин бахш танҳо барои шиносоӣ аст. Барои ин бастаҳои намоишӣ фармоиш ва пардохт имкон надоранд.</p>
+    <h3 id="freeFireDiamondTitle" hidden>Алмосҳо</h3>
     <dl id="freeFirePreviewPrices" class="preview-prices"></dl>
+    <div id="freeFireVouchers" hidden>
+      <h3>🎟️ Ваучерҳо ва обунаҳо</h3>
+      <dl id="freeFireVoucherPrices" class="preview-prices"></dl>
+    </div>
+    <div id="freeFireLevelUp" hidden>
+      <h3>⬆️ Level Up</h3>
+      <dl id="freeFireLevelPrices" class="preview-prices"></dl>
+    </div>
   </section>
 
   <section id="catalog">
@@ -2586,7 +2596,7 @@ footer {
 
   <p>Маҳсулоти WOLF TECH</p>
 
-  <p>Версияи 0.1.6</p>
+  <p>Версияи 0.1.8</p>
 
   <p>Supabase • PostgreSQL • Auth • RLS</p>
 
@@ -2845,6 +2855,8 @@ function errorMessage(error) {
     return "Фармоишҳо аз ҳад зиёданд. Баъдтар санҷед.";
   }
 
+  if (text.includes("INVALID_PRICE")) return "Нархи дуруст аз 0.01 то 999999.99 TJS ворид кунед.";
+  if (text.includes("STAFF_ONLY")) return "Танҳо мудир метавонад нархҳоро тағйир диҳад.";
   if (text.includes("OFFER_CHANGED")) return "Нарх ё захира тағйир ёфт. Каталогро нав кунед.";
   if (text.includes("ACCOUNT_PAUSED")) return "Қабули фармоиш аз ин ҳисоб боздошта шудааст.";
 
@@ -3105,27 +3117,46 @@ function requireDatabase() {
 
 let catalogLoadVersion = 0;
 
-function renderFreeFirePreview(rows) {
+function renderFreeFirePreview(rows, extras=[]) {
   const panel = $("freeFirePreview");
-  const list = $("freeFirePreviewPrices");
+  const diamonds = $("freeFirePreviewPrices");
+  const vouchers = $("freeFireVoucherPrices");
+  const levels = $("freeFireLevelPrices");
   panel.hidden = true;
-  list.replaceChildren();
-  if (!Array.isArray(rows) || !games.some(g => g.id === "freefire") ||
-      getPackages("freefire").length) return;
-  const valid = rows.filter(row =>
-    Number.isSafeInteger(Number(row.amount)) && Number(row.amount) > 0 &&
-    Number.isFinite(Number(row.price)) && Number(row.price) > 0
-  ).sort((a,b) => Number(a.amount)-Number(b.amount));
-  for (const row of valid) {
-    const card = document.createElement("div");
-    const amount = document.createElement("dt");
-    amount.textContent = Number(row.amount) + " алмос";
-    const price = document.createElement("dd");
-    price.textContent = money(row.price);
-    card.append(amount,price);
-    list.append(card);
+  $("freeFireDiamondTitle").hidden = true;
+  $("freeFireVouchers").hidden = true;
+  $("freeFireLevelUp").hidden = true;
+  for(const list of [diamonds,vouchers,levels]) list.replaceChildren();
+  if (!games.some(g => g.id === "freefire")) return;
+  function addCard(list,label,value) {
+    const card=document.createElement("div");
+    const title=document.createElement("dt");title.textContent=label;
+    const price=document.createElement("dd");price.textContent=value;
+    card.append(title,price);list.append(card);
   }
-  panel.hidden = !valid.length;
+  if (Array.isArray(rows) && !getPackages("freefire").length) {
+    const valid=rows.filter(row => Number.isSafeInteger(Number(row.amount)) && Number(row.amount)>0 &&
+      Number.isFinite(Number(row.price)) && Number(row.price)>0).sort((a,b)=>Number(a.amount)-Number(b.amount));
+    for(const row of valid) addCard(diamonds,Number(row.amount)+" алмос",money(row.price));
+  }
+  if (Array.isArray(extras)) {
+    for (const item of extras.slice().sort((a,b)=>a.sort_order-b.sort_order)) {
+      const list=item.kind==="voucher"?vouchers:item.kind==="level_up"?levels:null;
+      if(!list||!item.label)continue;
+      const planned=item.price!=null && Number.isFinite(Number(item.price)) && Number(item.price)>0;
+      addCard(list,item.label,planned?money(item.price):"Нарх дар ҳоли муайяншавӣ");
+    }
+  }
+  $("freeFireDiamondTitle").hidden = !diamonds.childElementCount;
+  $("freeFireVouchers").hidden = !vouchers.childElementCount;
+  $("freeFireLevelUp").hidden = !levels.childElementCount;
+  panel.hidden = !(diamonds.childElementCount||vouchers.childElementCount||levels.childElementCount);
+}
+function openFreeFire(){
+  if(getPackages("freefire").length){selectGame("freefire");return;}
+  if($("freeFirePreview").hidden){showToast("Ҳоло барои ин бозӣ баста дастрас нест.");return;}
+  goHome();
+  $("freeFirePreview").scrollIntoView({behavior:"smooth",block:"start"});
 }
 
 async function loadCatalog() {
@@ -3148,7 +3179,7 @@ async function loadCatalog() {
 
   try {
 
-    const [gamesResult,packagesResult,previewResult] =
+    const [gamesResult,packagesResult,previewResult,extrasResult] =
       await Promise.all([
 
         db.from("games")
@@ -3157,7 +3188,8 @@ async function loadCatalog() {
 
         db.rpc("ws_catalog"),
 
-        Promise.resolve(db.from("packages").select("amount,price").eq("game_id","freefire").eq("active",true)).catch(() => ({error:true}))
+        Promise.resolve(db.from("packages").select("amount,price").eq("game_id","freefire").eq("active",true)).catch(() => ({error:true})),
+        Promise.resolve(db.from("freefire_extras").select("id,kind,label,price,sort_order")).catch(() => ({error:true}))
 
       ]);
 
@@ -3174,7 +3206,7 @@ async function loadCatalog() {
     games = (gamesResult.data || []).map(normalizeGame);
 
     allPackages = packagesResult.data || [];
-    renderFreeFirePreview(previewResult.error ? [] : previewResult.data);
+    renderFreeFirePreview(previewResult.error ? [] : previewResult.data,extrasResult.error ? [] : extrasResult.data);
 
     catalogReady = true;
     $("availability").textContent = allPackages.length ? "Бастаҳои дастрас • Пардохт берун аз сомона аст. Аввал шартҳои фурӯшандаро хонед." : "Ҳоло барои фурӯш баста дастрас нест. То пайдо шудани нарх ва шартҳои фурӯш пул нафиристед.";
@@ -3453,6 +3485,7 @@ function renderGames() {
       favorites.includes(game.id);
 
     const price = minimumPrice(game.id);
+    const preview = game.id==="freefire" && !$("freeFirePreview").hidden;
 
     card.innerHTML = `
 
@@ -3512,10 +3545,10 @@ function renderGames() {
         </div>
 
         <button class="primary full buy-btn"
-          ${Number.isFinite(price)
+          ${Number.isFinite(price)||preview
             ? '' : 'disabled'}>
 
-          ${Number.isFinite(price) ? "Интихоби баста →" : "Захира нест"}
+          ${Number.isFinite(price) ? "Интихоби баста →" : preview ? "Дидани нархнома →" : "Захира нест"}
 
         </button>
 
@@ -3529,7 +3562,7 @@ function renderGames() {
 
     card.querySelector(".buy-btn")
       .onclick = () =>
-        selectGame(game.id);
+        game.id==="freefire"?openFreeFire():selectGame(game.id);
 
     $("games").appendChild(card);
 
@@ -5467,7 +5500,7 @@ function showAbout() {
     "WOLF Store — маҳсулоти дуюми " +
     "WOLF TECH.\n\n" +
 
-    "Версияи 0.1.6.\n" +
+    "Версияи 0.1.8.\n" +
 
     games.length + " бозӣ.\n" +
 
@@ -5539,7 +5572,7 @@ async function wsSave(op,d){
     if(error)throw error;
     await wsRefresh();
     $("wsMsg").textContent="Сабт шуд.";
-    if(["offer","game","package","move"].includes(op))await loadCatalog();
+    if(["offer","game","package","move","base_price","extra_price"].includes(op))await loadCatalog();
   }catch(e){$("wsMsg").textContent=errorMessage(e)}
   finally{wsBusy=false}
 }
@@ -5581,13 +5614,27 @@ function wsRender(){
     const a=field(h,"Миқдор","","number",1),p=field(h,"Нархи ибтидоӣ, TJS","","number",0.01);
     submit(h,"Иловаи баста",()=>wsSave("package",{id:sel.value,amount:a.value,price:p.value}));return;
   }
+  if(tab==="basePrices" || tab==="extras"){
+    const extras=tab==="extras";
+    node(out,"p",extras?"Нархҳои нақшавии ваучерҳо ва Level Up. Агар нарх холӣ бошад, дар сомона нарх нишон дода намешавад.":"Нархи намоишӣ аз нархи фурӯши фаъол ҷудо аст. Саҳифаи Free Fire ин нархро то оғози фурӯш нишон медиҳад.","notice");
+    for(const row of (extras?wsData.extras:wsData.items)||[]){
+      const title=extras?row.label:row.name+" · "+row.amount+" "+row.currency;
+      if(q&&!title.toLowerCase().includes(q))continue;
+      const old=extras?row.price:row.base_price;
+      const f=node(card(title),"form");
+      const input=field(f,"Нархи намоишӣ, TJS",old,"number",0.01);
+      input.max="999999.99";if(extras)input.required=false;
+      submit(f,"Сабти нарх",()=>wsSave(extras?"extra_price":"base_price",{id:row.id,price:input.value===""?null:input.value,before:old??null}));
+    }
+    return;
+  }
   for(const r of wsData[tab]||[]){
     if(q&&!Object.values(r).join(" ").toLowerCase().includes(q))continue;
     if(tab==="items"){
       const box=node(out,"details","","panel");
       node(box,"summary",r.name+" · "+r.amount+" "+r.currency+" · "+(r.enabled?money(r.price)+" × "+r.stock:"Пинҳон"));
       const f=node(box,"form");
-      const price=field(f,"Нархи фурӯш, TJS",r.price,"number",0.01),cost=field(f,"Арзиши харид, TJS",r.cost,"number"),stock=field(f,"Захираи дастрас",r.stock,"number",1);
+      const price=field(f,"Нархи фурӯш, TJS",r.price??r.base_price,"number",0.01),cost=field(f,"Арзиши харид, TJS",r.cost,"number"),stock=field(f,"Захираи дастрас",r.stock,"number",1);
       stock.min=0;stock.max=999999;
       const estimate=node(f,"p","","muted");
       function margin(){
