@@ -156,6 +156,22 @@ h1, h2, h3, p {
   font-size: 22px;
 }
 
+.preview-prices {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 155px), 1fr));
+  gap: 12px;
+}
+.preview-prices > div {
+  display: grid;
+  gap: 8px;
+  padding: 15px;
+  border: 1px solid var(--border);
+  background: var(--surface2);
+  border-radius: 12px;
+}
+.preview-prices dt { color: var(--text); font-weight: bold; }
+.preview-prices dd { color: var(--light); font-size: 18px; font-weight: bold; margin: 0; }
+
 /* =================================
    2. САРЛАВҲА
 ================================= */
@@ -1547,7 +1563,7 @@ footer {
   </button>
 
   <p class="muted small">
-    WOLF Store 0.1.6
+    WOLF Store 0.1.7
   </p>
 
 </dialog>
@@ -1677,6 +1693,12 @@ footer {
     </div>
 
   </div>
+
+  <section id="freeFirePreview" class="panel" aria-labelledby="freeFirePreviewTitle" hidden>
+    <h2 id="freeFirePreviewTitle">💎 Нархномаи Free Fire</h2>
+    <p class="notice">Нархҳои нақшавӣ барои шиносоӣ. Ҳоло фурӯш оғоз нашудааст; фармоиш ва пардохт имкон надоранд.</p>
+    <dl id="freeFirePreviewPrices" class="preview-prices"></dl>
+  </section>
 
   <section id="catalog">
 
@@ -3081,8 +3103,35 @@ function requireDatabase() {
    6. БОРГИРИИ КАТАЛОГ АЗ СЕРВЕР
 ================================= */
 
+let catalogLoadVersion = 0;
+
+function renderFreeFirePreview(rows) {
+  const panel = $("freeFirePreview");
+  const list = $("freeFirePreviewPrices");
+  panel.hidden = true;
+  list.replaceChildren();
+  if (!Array.isArray(rows) || !games.some(g => g.id === "freefire") ||
+      getPackages("freefire").length) return;
+  const valid = rows.filter(row =>
+    Number.isSafeInteger(Number(row.amount)) && Number(row.amount) > 0 &&
+    Number.isFinite(Number(row.price)) && Number(row.price) > 0
+  ).sort((a,b) => Number(a.amount)-Number(b.amount));
+  for (const row of valid) {
+    const card = document.createElement("div");
+    const amount = document.createElement("dt");
+    amount.textContent = Number(row.amount) + " алмос";
+    const price = document.createElement("dd");
+    price.textContent = money(row.price);
+    card.append(amount,price);
+    list.append(card);
+  }
+  panel.hidden = !valid.length;
+}
+
 async function loadCatalog() {
 
+  const version = ++catalogLoadVersion;
+  renderFreeFirePreview([]);
   if (!requireDatabase()) return;
 
   $("catalogLoading").hidden = false;
@@ -3099,16 +3148,20 @@ async function loadCatalog() {
 
   try {
 
-    const [gamesResult,packagesResult] =
+    const [gamesResult,packagesResult,previewResult] =
       await Promise.all([
 
         db.from("games")
           .select("*")
           .eq("active",true),
 
-        db.rpc("ws_catalog")
+        db.rpc("ws_catalog"),
+
+        Promise.resolve(db.from("packages").select("amount,price").eq("game_id","freefire").eq("active",true)).catch(() => ({error:true}))
 
       ]);
+
+    if (version !== catalogLoadVersion) return;
 
     if (gamesResult.error) {
       throw gamesResult.error;
@@ -3121,6 +3174,7 @@ async function loadCatalog() {
     games = (gamesResult.data || []).map(normalizeGame);
 
     allPackages = packagesResult.data || [];
+    renderFreeFirePreview(previewResult.error ? [] : previewResult.data);
 
     catalogReady = true;
     $("availability").textContent = allPackages.length ? "Бастаҳои дастрас • Пардохт берун аз сомона аст. Аввал шартҳои фурӯшандаро хонед." : "Ҳоло барои фурӯш баста дастрас нест. То пайдо шудани нарх ва шартҳои фурӯш пул нафиристед.";
@@ -3140,6 +3194,8 @@ async function loadCatalog() {
 
   } catch (error) {
 
+    if (version !== catalogLoadVersion) return;
+    renderFreeFirePreview([]);
     catalogReady = false;
     $("availability").textContent="Пайваст нашуд. Каталогро аз нав бор кунед.";
     games = [];
