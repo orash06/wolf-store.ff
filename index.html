@@ -1484,7 +1484,7 @@ footer {
 <div id="wsStats"></div>
 <div style="display:flex;gap:6px;flex-wrap:wrap;margin:14px 0">
 <button class="secondary" onclick="wsRefresh()">Навсозӣ</button><button class="secondary" onclick="wsExport()">Ҳисоботи CSV</button></div>
-<select class="input" aria-label="Бахши идоракунӣ" id="wsTab" onchange="wsRender()">
+<select class="input" aria-label="Бахши идоракунӣ" id="wsTab" onchange="document.getElementById('wsFind').value='';wsRender()">
 <option value="sales">Фармоишҳо • 500 охирин</option><option value="items">Нарх ва захира</option><option value="new">Иловаи бозӣ ё баста</option><option value="clients">Муштариён • 500 охирин</option><option value="log">Амалҳо • 100 охирин</option></select>
 <input id="wsFind" type="search" class="input" style="margin:10px 0" placeholder="Ҷустуҷӯ…" aria-label="Ҷустуҷӯ дар панел" oninput="wsRender()">
 <p id="wsMsg" role="status"></p><div id="wsList"></div></dialog>
@@ -1547,7 +1547,7 @@ footer {
   </button>
 
   <p class="muted small">
-    WOLF Store 0.1.5
+    WOLF Store 0.1.6
   </p>
 
 </dialog>
@@ -2316,7 +2316,19 @@ footer {
       class="panel"
       hidden>
 
-      <h2>Ҳисоби шахсии ман</h2><button class="secondary" onclick="if(currentUser)copyText(currentUser.id)">Нусхабардории ID-и ҳисоб</button>
+      <h2>Ҳисоби шахсии ман</h2>
+<section id="ownerHelp" hidden style="background:#101e32;border:1px solid #33536c;border-radius:16px;padding:18px;margin:16px 0;line-height:1.65">
+<h3>Фаъолсозии мудири аввал</h3>
+<p>Танҳо барои соҳиби лоиҳаи Supabase. Почтаи ҳисоби худро санҷед.</p>
+<strong id="ownerMail" style="overflow-wrap:anywhere;color:#67e8f9"></strong>
+<p>1. Танҳо фармони ҳисоби худро нусхабардорӣ кунед.</p>
+<textarea readonly id="ownerCommand" class="input" aria-label="Фармони ҳисоби Шумо" style="height:108px;font:14px monospace"></textarea>
+<button class="primary full" id="ownerCopy">Нусхабардории фармон</button>
+<p>2. Фармонро дар SQL Editor гузоред ва Run-ро пахш кунед. Ин амал ба ҳисоби боло ҳуқуқи идораи мағозаро медиҳад. Фармони каси дигарро иҷро накунед.</p>
+<a style="color:#67e8f9;text-decoration:underline" href="https://supabase.com/dashboard/project/jnlsyslrpzkjefyupqea/sql/new" target="_blank" rel="noopener noreferrer">Кушодани SQL Editor ↗</a>
+<p>3. Ба ҳамин саҳифа баргардед.</p>
+<button id="ownerCheck" class="secondary full">Санҷидани дастрасӣ</button>
+<p role="status" id="ownerNote"></p></section><button class="secondary" onclick="if(currentUser)copyText(currentUser.id)">Нусхабардории ID-и ҳисоб</button>
 <button class="primary full" hidden style="margin:12px 0" id="wsOpen" onclick="openDialog('wsDesk');wsRefresh()">Идораи мағоза</button>
 
       <div class="summary-row">
@@ -2552,7 +2564,7 @@ footer {
 
   <p>Маҳсулоти WOLF TECH</p>
 
-  <p>Версияи 0.1.5</p>
+  <p>Версияи 0.1.6</p>
 
   <p>Supabase • PostgreSQL • Auth • RLS</p>
 
@@ -3032,7 +3044,7 @@ async function initialize() {
     if (error) throw error;
 
     applySession(data.session);
-
+    if(ownerMode)showProfile();
     await loadCatalog();
 
   } catch (error) {
@@ -5399,7 +5411,7 @@ function showAbout() {
     "WOLF Store — маҳсулоти дуюми " +
     "WOLF TECH.\n\n" +
 
-    "Версияи 0.1.5.\n" +
+    "Версияи 0.1.6.\n" +
 
     games.length + " бозӣ.\n" +
 
@@ -5419,15 +5431,36 @@ function showAbout() {
 // GitHub Pages //
   
 let wsData=null,wsBusy=false,wsEpoch=0;
+const ownerMode=new URLSearchParams(location.search).get("setup")==="owner";
+async function ownerAccess(){
+  const uid=currentUser?.id;
+  if(!uid)return;
+  const {data,error}=await db.rpc("ws_staff");
+  if(uid!==currentUser?.id)return;
+  $("wsOpen").hidden=data!==true;
+  $("ownerHelp").hidden=!ownerMode||data===true;
+  if(data===true||!ownerMode)return;
+  $("ownerMail").textContent=currentUser.email||"";
+  $("ownerNote").textContent=error?"Пайваст нашуд. Дубора санҷед.":"Дастрасии мудир ҳоло фаъол нест.";
+  if(!/^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(uid))return;
+  $("ownerCommand").value="select wolf_private.activate_first_owner('"+uid+"'::uuid);";
+}
+$("ownerCheck").onclick=ownerAccess;
+$("ownerCopy").onclick=async()=>{
+  const el=$("ownerCommand");
+  if(!currentUser||!el.value)return;
+  try{await navigator.clipboard.writeText(el.value);$("ownerNote").textContent="Фармон нусхабардорӣ шуд."}
+  catch{el.focus();el.select();$("ownerNote").textContent="Матни интихобшударо нусхабардорӣ кунед."}
+};
 function wsReset(){
   wsEpoch++; wsData=null;
   $("wsOpen").hidden=true;
   for(const key of ["wsList","wsStats","wsMsg"]) $(key).replaceChildren();
   $("wsFind").value="";
-  const uid=currentUser?.id;
-  if(uid)db.rpc("ws_staff").then(({data})=>{
-    if(uid===currentUser?.id)$("wsOpen").hidden=data!==true;
-  });
+  $("ownerHelp").hidden=true;
+  $("ownerCommand").value="";
+  $("ownerMail").textContent="";
+  void ownerAccess();
 }
 async function wsRefresh(){
   const ver=++wsEpoch;
@@ -5500,6 +5533,14 @@ function wsRender(){
       const f=node(box,"form");
       const price=field(f,"Нархи фурӯш, TJS",r.price,"number",0.01),cost=field(f,"Арзиши харид, TJS",r.cost,"number"),stock=field(f,"Захираи дастрас",r.stock,"number",1);
       stock.min=0;stock.max=999999;
+      const estimate=node(f,"p","","muted");
+      function margin(){
+        if(!price.value||!cost.value){estimate.textContent="Барои ҳисоб нархи фурӯш ва арзиши харидро ворид кунед.";return}
+        const delta=(Math.round(price.value*100)-Math.round(cost.value*100))/100;
+        estimate.textContent="Фоидаи умумӣ аз як баста пеш аз хароҷоти дигар • "+money(delta);
+        estimate.style.color=delta>0?"#4ade80":"#fbbf24";
+      }
+      price.oninput=cost.oninput=margin; margin();
       const terms=field(f,"Тамос, пардохт, муҳлат ва шартҳои баргардонидани маблағ",r.terms,"area");
       const l=node(f,"label","Мавҷудият ва шартҳоро тасдиқ мекунам. Ба фурӯш гузошта шавад ");
       const en=node(l,"input");en.type="checkbox";en.checked=!!r.enabled;
