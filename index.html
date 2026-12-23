@@ -1376,6 +1376,7 @@ footer {
   }
 }
 
+#wsOpen[hidden]{display:none!important}#wsDesk summary{cursor:pointer;padding:8px}#wsDesk input,#wsDesk select,#wsDesk textarea{margin:6px 0 12px}#wsDesk details{margin:8px 0}#wsDesk textarea{min-height:110px;color:#fff;background:#111d30;width:100%}.summary-row strong{overflow-wrap:anywhere;min-width:0}.status-paid{color:#4ade80}.status-refunded{color:#fbbf24}
 </style>
 </head>
 
@@ -1478,6 +1479,15 @@ footer {
 
 <!-- МЕНЮ -->
 
+<dialog id="wsDesk" class="modal" style="width:min(94vw,850px);max-height:90dvh;overflow:auto" aria-labelledby="wsTitle">
+<div class="section-header"><h2 id="wsTitle">Идораи мағоза</h2><button class="secondary" onclick="closeDialog('wsDesk')">Пӯшидан</button></div>
+<div id="wsStats"></div>
+<div style="display:flex;gap:6px;flex-wrap:wrap;margin:14px 0">
+<button class="secondary" onclick="wsRefresh()">Навсозӣ</button><button class="secondary" onclick="wsExport()">Ҳисоботи CSV</button></div>
+<select class="input" aria-label="Бахши идоракунӣ" id="wsTab" onchange="wsRender()">
+<option value="sales">Фармоишҳо • 500 охирин</option><option value="items">Нарх ва захира</option><option value="new">Иловаи бозӣ ё баста</option><option value="clients">Муштариён • 500 охирин</option><option value="log">Амалҳо • 100 охирин</option></select>
+<input id="wsFind" type="search" class="input" style="margin:10px 0" placeholder="Ҷустуҷӯ…" aria-label="Ҷустуҷӯ дар панел" oninput="wsRender()">
+<p id="wsMsg" role="status"></p><div id="wsList"></div></dialog>
 <dialog id="menu"
   class="side-menu"
   aria-label="Менюи WOLF Store">
@@ -1537,7 +1547,7 @@ footer {
   </button>
 
   <p class="muted small">
-    WOLF Store 0.0.7 Alpha
+    WOLF Store 0.1.5
   </p>
 
 </dialog>
@@ -1550,14 +1560,7 @@ footer {
 
 <section id="homePage" class="page">
 
-  <div class="notice">
-
-    🧪 Муҳити санҷишӣ.
-    Сервер воқеӣ аст, аммо нархҳо,
-    бастаҳо ва фармоишҳо намунавӣ мебошанд.
-    Пардохти воқеӣ дастрас нест.
-
-  </div>
+  <div class="notice" id="availability" role="status">Мавҷудияти бастаҳо санҷида мешавад…</div>
 
   <section class="banner">
 
@@ -1595,7 +1598,7 @@ footer {
 
         <h2>Қаҳрамони бозӣ шавед!</h2>
 
-        <p>Бастаҳои намунавии алмос.</p>
+        <p>Бастаҳои алмос.</p>
 
         <button class="primary"
           onclick="selectGame('freefire')">
@@ -1618,7 +1621,7 @@ footer {
 
         <h2>Ба майдони набард!</h2>
 
-        <p>Бастаҳои намунавии UC.</p>
+        <p>Бастаҳои UC.</p>
 
         <button class="primary"
           onclick="selectGame('pubg')">
@@ -1824,7 +1827,7 @@ footer {
       class="checkout-icon"></div>
 
     <div>
-      <span class="tag">ХАРИДИ САНҶИШӢ</span>
+      <span class="tag">ФАРМОИШ</span>
 
       <h1 id="checkoutName"
         tabindex="-1"></h1>
@@ -1837,7 +1840,7 @@ footer {
 
   <div class="notice">
 
-    Танҳо ID-и намунавиро истифода баред.
+    ID-и бозиро бодиққат санҷед.
     Маълумоти фармоиш дар сервер сабт мешавад.
     Пароли бозӣ ва маълумоти бонкиро нанависед.
 
@@ -1896,13 +1899,7 @@ footer {
 
           </div>
 
-          <button type="button"
-            class="secondary"
-            onclick="fillDemoData()">
-
-            🧪 Маълумоти намунавӣ
-
-          </button>
+          
 
           <p class="small muted"
             style="margin-top:12px">
@@ -1926,7 +1923,7 @@ footer {
 
             Нархҳо аз пойгоҳи маълумоти
             WOLF Store гирифта мешаванд.
-            Ҳамаи бастаҳо намунавӣ мебошанд.
+            Танҳо бастаҳои мавҷуд нишон дода мешаванд.
 
           </p>
 
@@ -1934,12 +1931,11 @@ footer {
 
         <div class="panel">
 
-          <h2>3. Усули пардохт</h2>
+          <h2>3. Шартҳои фурӯш</h2>
 
           <div class="notice">
 
-            🧪 Пардохти санҷишӣ.
-            Маблағи воқеӣ ситонида намешавад.
+            <div id="saleTerms" style="white-space:pre-wrap;overflow-wrap:anywhere"></div>Пардохт берун аз сомона, танҳо баъди қабули фармоиш аз ҷониби фурӯшанда.
 
           </div>
 
@@ -1994,9 +1990,7 @@ footer {
           <span>
 
             Маълумотро санҷидам.
-            Медонам, ки ин фармоиш
-            санҷишӣ буда, дар сервер
-            нигоҳ дошта мешавад.
+            Шартҳои фурӯшро хондам ва ба сабти фармоиш розӣ ҳастам.
 
           </span>
 
@@ -2044,7 +2038,7 @@ footer {
 
   <div class="notice">
 
-    Ҳамаи фармоишҳо санҷишӣ мебошанд.
+    Барои дидани шартҳои пардохт ва таҳвил тафсилоти фармоишро кушоед.
     Ҳолати фармоишро сервер муайян мекунад.
 
   </div>
@@ -2073,7 +2067,7 @@ footer {
 
       <p class="muted small">
 
-        Маблағи намунавии
+        Маблағи
         фармоишҳои бекорнашуда
 
       </p>
@@ -2083,8 +2077,7 @@ footer {
 
       <p class="muted small">
 
-        Маблағи воқеан ситонидашуда:
-        0.00 TJS
+        Пардохтро фурӯшанда дастӣ тасдиқ мекунад.
 
       </p>
 
@@ -2121,7 +2114,7 @@ footer {
           Дар коркард
         </option>
 
-        <option value="completed">
+        <option value="paid">Пардохт шуд</option><option value="refunded">Баргардонида шуд</option><option value="completed">
           Иҷрошуда
         </option>
 
@@ -2323,7 +2316,8 @@ footer {
       class="panel"
       hidden>
 
-      <h2>Ҳисоби шахсии ман</h2>
+      <h2>Ҳисоби шахсии ман</h2><button class="secondary" onclick="if(currentUser)copyText(currentUser.id)">Нусхабардории ID-и ҳисоб</button>
+<button class="primary full" hidden style="margin:12px 0" id="wsOpen" onclick="openDialog('wsDesk');wsRefresh()">Идораи мағоза</button>
 
       <div class="summary-row">
 
@@ -2359,7 +2353,7 @@ footer {
 
           <input id="displayName"
             class="input"
-            maxlength="60"
+            maxlength="50"
             required>
 
         </div>
@@ -2445,7 +2439,7 @@ footer {
   <p>
 
     Нарх дар сервер аз нав санҷида мешавад.
-    Маблағи воқеӣ ситонида намешавад.
+    Ин амал фармоишро сабт мекунад. Пул аз корт гирифта намешавад.
 
   </p>
 
@@ -2481,7 +2475,7 @@ footer {
 
   <p>
 
-    Фармоиши санҷишӣ қабул шуд.
+    Фармоиш сабт шуд. То тасдиқи фурӯшанда пардохт накунед.
     Ягон маблағ ситонида нашуд.
 
   </p>
@@ -2558,11 +2552,11 @@ footer {
 
   <p>Маҳсулоти WOLF TECH</p>
 
-  <p>Версияи 0.0.7 Alpha</p>
+  <p>Версияи 0.1.5</p>
 
   <p>Supabase • PostgreSQL • Auth • RLS</p>
 
-  <p>Танҳо муҳити санҷишӣ</p>
+  <p>Пардохт ва таҳвил бо тасдиқи фурӯшанда</p>
 
   <p>© 2026 WOLF TECH</p>
 
@@ -2700,7 +2694,7 @@ const categoryIcons = {
 
 const statusNames = {
   pending:"Дар интизорӣ",
-  processing:"Дар коркард",
+  processing:"Қабул шуд • интизори пардохт", paid:"Пардохт тасдиқ шуд", refunded:"Маблағ баргашт",
   completed:"Иҷрошуда",
   cancelled:"Бекоршуда"
 };
@@ -2779,7 +2773,7 @@ function statusHTML(status) {
   return `
     <span class="status-badge status-${safe}">
       ${esc(statusNames[safe])}
-      (санҷишӣ)
+      
     </span>
   `;
 
@@ -2817,9 +2811,8 @@ function errorMessage(error) {
     return "Фармоишҳо аз ҳад зиёданд. Баъдтар санҷед.";
   }
 
-  if (text.includes("DEMO_ORDER_LIMIT")) {
-    return "Маҳдудияти фармоишҳои санҷишӣ пур шуд.";
-  }
+  if (text.includes("OFFER_CHANGED")) return "Нарх ё захира тағйир ёфт. Каталогро нав кунед.";
+  if (text.includes("ACCOUNT_PAUSED")) return "Қабули фармоиш аз ин ҳисоб боздошта шудааст.";
 
   if (
     text.toLowerCase()
@@ -3101,10 +3094,7 @@ async function loadCatalog() {
           .select("*")
           .eq("active",true),
 
-        db.from("packages")
-          .select("*")
-          .eq("active",true)
-          .order("amount")
+        db.rpc("ws_catalog")
 
       ]);
 
@@ -3121,6 +3111,7 @@ async function loadCatalog() {
     allPackages = packagesResult.data || [];
 
     catalogReady = true;
+    $("availability").textContent = allPackages.length ? "Бастаҳои дастрас • Пардохт берун аз сомона аст. Аввал шартҳои фурӯшандаро хонед." : "Ҳоло барои фурӯш баста дастрас нест. То пайдо шудани нарх ва шартҳои фурӯш пул нафиристед.";
 
     renderCategories();
 
@@ -3138,7 +3129,7 @@ async function loadCatalog() {
   } catch (error) {
 
     catalogReady = false;
-
+    $("availability").textContent="Пайваст нашуд. Каталогро аз нав бор кунед.";
     games = [];
     allPackages = [];
 
@@ -3442,7 +3433,7 @@ function renderGames() {
 
         </span>
 
-        <p>Нархи намунавӣ аз</p>
+        <p>${Number.isFinite(price) ? "Нарх аз" : "Мавҷудият"}</p>
 
         <div class="price">
 
@@ -3456,7 +3447,7 @@ function renderGames() {
           ${Number.isFinite(price)
             ? '' : 'disabled'}>
 
-          Интихоби баста →
+          ${Number.isFinite(price) ? "Интихоби баста →" : "Захира нест"}
 
         </button>
 
@@ -3664,6 +3655,7 @@ function applySession(session) {
   currentUser = session?.user || null;
 
   if (previousId !== currentUser?.id) {
+    wsReset();
     draftRequestId = null;
 
     orders = [];
@@ -3917,7 +3909,7 @@ $("profileForm").addEventListener(
     const name =
       $("displayName").value.trim();
 
-    if (!name || name.length > 60) {
+    if (name.length < 2 || name.length > 50) {
 
       showToast("Номи дуруст ворид кунед.");
 
@@ -4008,7 +4000,7 @@ const playerRules = {
   },
 
   username: {
-    label:"Номи аккаунти намунавӣ",
+    label:"Номи аккаунт",
     sample:"WolfPlayer123",
     pattern:/^[A-Za-z0-9_. -]{3,30}$/,
     mode:"text"
@@ -4050,7 +4042,7 @@ const serverRules = {
 
 function normalizeGame(game) {
   const id = game.id;
-  let account = "unknown";
+  let account = "numeric";
   if (["freefire","pubg","mobilelegends","genshin","bloodstrike","honor",
        "cod","fcmobile","honkai","zenless","standoff"].includes(id)) account = "numeric";
   if (["roblox","efootball","fortnite","minecraft"].includes(id)) account = "username";
@@ -4138,9 +4130,9 @@ function selectGame(id) {
     item => item.id === id
   );
 
-  if (!game) {
+  if (!game || !getPackages(id).length) {
 
-    showToast("Бозӣ дастрас нест.");
+    showToast("Ҳоло барои ин бозӣ баста дастрас нест.");
 
     return;
 
@@ -4221,24 +4213,6 @@ function selectGame(id) {
   $("checkoutName").focus({
     preventScroll:true
   });
-
-}
-
-function fillDemoData() {
-
-  if (!currentGame) return;
-
-  $("playerId").value =
-    playerRules[
-      currentGame.account_type
-    ]?.sample || "";
-
-  $("serverId").value =
-    serverRules[
-      currentGame.server_type
-    ]?.sample || "";
-
-  checkoutChanged();
 
 }
 
@@ -4327,6 +4301,7 @@ function updateSummary() {
 
   }
 
+  $("saleTerms").textContent = selectedPackage?.terms || "Бастаро интихоб кунед. ";
   const price =
     selectedPackage?.price || 0;
 
@@ -4360,7 +4335,7 @@ function updateSummary() {
 
     row("Нархи баста",money(price)) +
 
-    row("Комиссия",money(0));
+    row("Шартҳои фурӯш",selectedPackage?.terms || "—");
 
   $("totalPrice").textContent =
     money(price);
@@ -4441,7 +4416,7 @@ $("checkoutForm").addEventListener(
       requestId:(draftRequestId ??= crypto.randomUUID()),
       userId:currentUser.id,
 
-      packageId:selectedPackage.id,
+      packageId:selectedPackage.id, revision:selectedPackage.revision,
 
       playerId:$("playerId").value.trim(),
 
@@ -4501,9 +4476,9 @@ async function createOrder() {
   try {
 
     const {error} =
-      await db.rpc("wolf_create_order",{
+      await db.rpc("ws_buy",{
 
-        p_request_id:request.requestId,
+        p_request_id:request.requestId, p_revision:request.revision,
         p_package_id:request.packageId,
 
         p_player_id:request.playerId,
@@ -4523,7 +4498,7 @@ async function createOrder() {
     ) return;
 
     const result =
-      await db.from("orders")
+      await db.from("wolf_sales")
 
         .select("*")
 
@@ -4557,6 +4532,7 @@ async function createOrder() {
     }
 
     const order = result.data;
+    void loadCatalog();
 
     $("successReceipt").innerHTML =
 
@@ -4574,11 +4550,11 @@ async function createOrder() {
       ) +
 
       row(
-        "Маблағи намунавӣ",
+        "Маблағи фармоиш",
         money(order.total)
       ) +
 
-      row("Ситонидашуда",money(0)) +
+      row("Шартҳо",order.terms) +
 
       row(
         "Ҳолат",
@@ -4662,7 +4638,7 @@ async function loadOrders() {
   try {
 
     const {data,error} =
-      await db.from("orders")
+      await db.from("wolf_sales")
 
         .select("*")
 
@@ -4805,7 +4781,7 @@ function renderOrders() {
 
   const total = orders
 
-    .filter(o => o.status !== "cancelled")
+    .filter(o => !["cancelled","refunded"].includes(o.status))
 
     .reduce(
       (sum,o) =>
@@ -4976,7 +4952,7 @@ function showOrderDetails(id) {
 
     row("Маблағ",money(order.total)) +
 
-    row("Ситонидашуда",money(0)) +
+    row("Шартҳо",order.terms) +
 
     row(
       "Сана",
@@ -5036,7 +5012,7 @@ async function cancelOrder() {
   ) return;
 
   if (!window.confirm(
-    "Фармоиши санҷишӣ бекор шавад?"
+    "Фармоиш бекор шавад?"
   )) return;
 
   const id = order.id;
@@ -5047,7 +5023,7 @@ async function cancelOrder() {
   try {
 
     const {data,error} =
-      await db.rpc("wolf_cancel_order",{
+      await db.rpc("ws_move",{p_next:"cancelled",
 
         p_order_id:id
 
@@ -5058,6 +5034,7 @@ async function cancelOrder() {
     if (currentUser?.id !== uid) return;
 
     await loadOrders();
+    void loadCatalog();
 
     if (!data) {
 
@@ -5107,7 +5084,7 @@ function repeatOrder() {
 
   selectGame(order.game_id);
 
-  if (currentGame?.id !== order.game_id) {
+  if (!getPackages(order.game_id).length || currentGame?.id !== order.game_id) {
 
     showToast("Бозӣ ҳоло дастрас нест.");
 
@@ -5407,10 +5384,7 @@ function showSupport() {
 
     "Дастгирии WOLF Store",
 
-    "Версияи санҷишии серверӣ.\n\n" +
-
-    "Пардохт ва интиқоли маҳсулоти " +
-    "воқеӣ ҳанӯз фаъол нестанд."
+    "Пеш аз пардохт ҳолати фармоиш ва шартҳои фурӯшандаро дар бахши Фармоишҳо санҷед. Парол ва рамзи бонкиро ба касе надиҳед."
 
   );
 
@@ -5425,12 +5399,12 @@ function showAbout() {
     "WOLF Store — маҳсулоти дуюми " +
     "WOLF TECH.\n\n" +
 
-    "Версияи 0.0.7 Alpha.\n" +
+    "Версияи 0.1.5.\n" +
 
     games.length + " бозӣ.\n" +
 
     allPackages.length +
-    " бастаи намунавӣ.\n\n" +
+    " бастаи дастрас.\n\n" +
 
     "Supabase Auth, PostgreSQL, " +
     "RLS ва API-и серверӣ."
@@ -5442,8 +5416,117 @@ function showAbout() {
 /* =================================
    26. ОҒОЗИ БАРНОМА
 ================================= */
-// Версияи намоишии GitHub Pages //
+// GitHub Pages //
   
+let wsData=null,wsBusy=false,wsEpoch=0;
+function wsReset(){
+  wsEpoch++; wsData=null;
+  $("wsOpen").hidden=true;
+  for(const key of ["wsList","wsStats","wsMsg"]) $(key).replaceChildren();
+  $("wsFind").value="";
+  const uid=currentUser?.id;
+  if(uid)db.rpc("ws_staff").then(({data})=>{
+    if(uid===currentUser?.id)$("wsOpen").hidden=data!==true;
+  });
+}
+async function wsRefresh(){
+  const ver=++wsEpoch;
+  $("wsMsg").textContent="Боргирӣ…";
+  const {data,error}=await db.rpc("ws_manage",{op:"view",d:{}});
+  if(ver!==wsEpoch)return;
+  if(error){wsReset();closeDialog("wsDesk");showToast("Иҷозат ё пайвастро санҷед.");return}
+  wsData=data;
+  $("wsStats").textContent="Фурӯши иҷрошуда "+money(data.stats.revenue)+" • Фоидаи умумӣ пеш аз хароҷоти дигар "+money(data.stats.margin);
+  $("wsMsg").textContent="";
+  wsRender();
+}
+async function wsSave(op,d){
+  if(wsBusy||!wsData)return;
+  const uid=currentUser?.id;
+  wsBusy=true;
+  try{
+    const {error}=op==="move"?await db.rpc("ws_move",d):await db.rpc("ws_manage",{op,d});
+    if(uid!==currentUser?.id)return;
+    if(error)throw error;
+    await wsRefresh();
+    $("wsMsg").textContent="Сабт шуд.";
+    if(["offer","game","package","move"].includes(op))await loadCatalog();
+  }catch(e){$("wsMsg").textContent=errorMessage(e)}
+  finally{wsBusy=false}
+}
+function wsRender(){
+  const out=$("wsList"),tab=$("wsTab").value;
+  out.replaceChildren();
+  if(!wsData)return;
+  const q=$("wsFind").value.toLowerCase().trim();
+  function node(parent,tag,label="",css=""){
+    const n=document.createElement(tag);n.textContent=label;n.className=css;parent.append(n);return n;
+  }
+  function card(title){
+    const c=node(out,"section","","panel");c.style.cssText="overflow-wrap:anywhere;margin:10px 0;text-align:left";
+    node(c,"h3",title);return c;
+  }
+  function action(c,label,run){
+    const b=node(c,"button",label,"secondary");b.type="button";b.style.margin="6px 4px 0 0";b.onclick=run;
+  }
+  function field(c,title,value="",type="text",min=0){
+    const l=node(c,"label",title);l.style.display="block";
+    const n=node(l,type==="area"?"textarea":"input","","input");
+    if(type!=="area")n.type=type;
+    n.required=true;n.value=value??"";
+    if(type==="number"){n.min=min;n.step=min===1?"1":"0.01"}
+    if(type==="area"){n.minLength=15;n.maxLength=500}
+    return n;
+  }
+  function submit(c,label,run){
+    const b=node(c,"button",label,"primary");b.type="submit";
+    c.onsubmit=e=>{e.preventDefault();run()};
+  }
+  if(tab==="new"){
+    const f=node(card("Бозии нав • ID-и рақамӣ"),"form");
+    const k=field(f,"Рамзи лотинӣ"),n=field(f,"Ном"),u=field(f,"Асъори бозӣ");
+    submit(f,"Иловаи бозӣ",()=>wsSave("game",{id:k.value.trim(),name:n.value,currency:u.value}));
+    const h=node(card("Бастаи нав • то нашр пинҳон аст"),"form");
+    const sel=node(h,"select","","input");sel.setAttribute("aria-label","Бозӣ");
+    for(const g of games)node(sel,"option",g.name).value=g.id;
+    const a=field(h,"Миқдор","","number",1),p=field(h,"Нархи ибтидоӣ, TJS","","number",0.01);
+    submit(h,"Иловаи баста",()=>wsSave("package",{id:sel.value,amount:a.value,price:p.value}));return;
+  }
+  for(const r of wsData[tab]||[]){
+    if(q&&!Object.values(r).join(" ").toLowerCase().includes(q))continue;
+    if(tab==="items"){
+      const box=node(out,"details","","panel");
+      node(box,"summary",r.name+" · "+r.amount+" "+r.currency+" · "+(r.enabled?money(r.price)+" × "+r.stock:"Пинҳон"));
+      const f=node(box,"form");
+      const price=field(f,"Нархи фурӯш, TJS",r.price,"number",0.01),cost=field(f,"Арзиши харид, TJS",r.cost,"number"),stock=field(f,"Захираи дастрас",r.stock,"number",1);
+      stock.min=0;stock.max=999999;
+      const terms=field(f,"Тамос, пардохт, муҳлат ва шартҳои баргардонидани маблағ",r.terms,"area");
+      const l=node(f,"label","Мавҷудият ва шартҳоро тасдиқ мекунам. Ба фурӯш гузошта шавад ");
+      const en=node(l,"input");en.type="checkbox";en.checked=!!r.enabled;
+      submit(f,"Нигоҳ доштан",()=>{if(!en.checked||confirm("Нашри "+r.name+" • "+r.amount+" бо нархи "+money(price.value)+"?"))wsSave("offer",{id:r.id,price:price.value,cost:cost.value,stock:stock.value,before:r.stock,revision:r.revision,terms:terms.value,enabled:en.checked})});
+    }else if(tab==="sales"){
+      const c=card(r.game_name+" · "+r.amount+" · "+money(r.total));
+      node(c,"p",r.order_number+" · "+formatDate(r.created_at));
+      node(c,"p","ID "+r.player_id+" "+r.server_id+" • "+statusNames[r.status]);
+      node(c,"p",r.terms);
+      for(const next of ({pending:["processing","cancelled"],processing:["paid","cancelled"],paid:["completed","refunded"]}[r.status]||[])){
+        action(c,statusNames[next],()=>{if(confirm("Танҳо амали воқеан иҷрошударо сабт кунед. Ин тугма пул ё маҳсулот намефиристад. "+statusNames[next]+"?"))wsSave("move",{p_order_id:r.id,p_next:next})});
+      }
+    }else if(tab==="clients"){
+      const c=card(r.display_name);node(c,"small",r.id);
+      action(c,r.blocked?"Иҷозати фармоиш":"Боздоштани фармоиш",()=>{if(confirm("Дастрасии ин муштарӣ тағйир ёбад?"))wsSave(r.blocked?"resume":"pause",{id:r.id})});
+    }else node(out,"p",formatDate(r.at_time)+" · "+r.action+" · "+r.target);
+  }
+  if(!out.childElementCount)node(out,"p","Сабт нест.");
+}
+function wsExport(){
+  if(!wsData)return;
+  const rows=[["Рақам","Сана","Ҳолат","Нарх","Харид","Фоидаи умумӣ"],...(wsData.sales||[]).map(r=>[r.order_number,r.created_at,statusNames[r.status],r.total,r.cost,r.status==="completed"?(r.total-r.cost).toFixed(2):0])];
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob(["\uFEFF"+rows.map(r=>r.join(";")).join("\r\n")],{type:"text/csv;charset=utf-8"}));
+  a.download="wolf-sales-500.csv";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000);
+}
+
 initialize();
 
 startSlides();
