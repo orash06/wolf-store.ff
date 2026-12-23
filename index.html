@@ -1537,7 +1537,7 @@ footer {
   </button>
 
   <p class="muted small">
-    WOLF Store 0.0.6 Alpha
+    WOLF Store 0.0.7 Alpha
   </p>
 
 </dialog>
@@ -2558,7 +2558,7 @@ footer {
 
   <p>Маҳсулоти WOLF TECH</p>
 
-  <p>Версияи 0.0.6 Alpha</p>
+  <p>Версияи 0.0.7 Alpha</p>
 
   <p>Supabase • PostgreSQL • Auth • RLS</p>
 
@@ -2663,6 +2663,7 @@ let favorites = loadFavorites();
 let currentGame = null;
 let selectedPackage = null;
 let pendingOrder = null;
+let draftRequestId = null;
 let activeOrderId = null;
 
 let authMode = "login";
@@ -2798,7 +2799,7 @@ function errorMessage(error) {
     return "Шакли ID нодуруст аст.";
   }
 
-  if (text.includes("INVALID_SERVER_ID")) {
+  if (text.includes("INVALID_SERVER")) {
     return "Шакли сервер нодуруст аст.";
   }
 
@@ -2810,6 +2811,8 @@ function errorMessage(error) {
     return "Бозӣ дастрас нест.";
   }
 
+  if (text.includes("CANNOT_CANCEL")) return "Фармоишро дигар бекор кардан намешавад.";
+  if (text.includes("INVALID_NAME")) return "Ном бояд аз 2 то 50 аломат дошта бошад.";
   if (text.includes("RATE_LIMIT")) {
     return "Фармоишҳо аз ҳад зиёданд. Баъдтар санҷед.";
   }
@@ -3661,6 +3664,7 @@ function applySession(session) {
   currentUser = session?.user || null;
 
   if (previousId !== currentUser?.id) {
+    draftRequestId = null;
 
     orders = [];
     activeOrderId = null;
@@ -3926,13 +3930,7 @@ $("profileForm").addEventListener(
     try {
 
       const {error} =
-        await db.from("profiles")
-
-          .update({
-            display_name:name
-          })
-
-          .eq("id",uid);
+        await db.rpc("wolf_update_profile", {p_name:name});
 
       if (error) throw error;
 
@@ -4051,17 +4049,17 @@ const serverRules = {
 };
 
 function normalizeGame(game) {
-  const type = value => String(value ?? "").trim().toLowerCase();
-  const account = type(game.account_type ?? game.accountType ?? game.player_type);
-  const server = type(game.server_type ?? game.serverType);
-  const isFreeFire = type(game.name) === "free fire" || game.id === "freefire";
-  return {
-    ...game,
-    account_type: Object.hasOwn(playerRules, account) ? account :
-      isFreeFire ? "numeric" : "unknown",
-    server_type: ["none", "numeric", "region"].includes(server) ? server :
-      isFreeFire && !server ? "none" : "unknown"
-  };
+  const id = game.id;
+  let account = "unknown";
+  if (["freefire","pubg","mobilelegends","genshin","bloodstrike","honor",
+       "cod","fcmobile","honkai","zenless","standoff"].includes(id)) account = "numeric";
+  if (["roblox","efootball","fortnite","minecraft"].includes(id)) account = "username";
+  if (["brawl","royale","clans"].includes(id)) account = "tag";
+  if (["valorant","league"].includes(id)) account = "riot";
+  const server = id === "mobilelegends" ? "numeric" :
+    ["genshin","honkai","zenless","valorant","league"].includes(id) ? "region" :
+    account === "unknown" ? "unknown" : "none";
+  return {...game, account_type:account, server_type:server};
 }
 
 function validateField(id,statusId,rule) {
@@ -4309,6 +4307,7 @@ function renderPackages() {
 }
 
 function checkoutChanged() {
+  draftRequestId = null;
 
   pendingOrder = null;
 
@@ -4381,6 +4380,7 @@ function updateSummary() {
 }
 
 function clearCheckout() {
+  draftRequestId = null;
 
   $("checkoutForm").reset();
 
@@ -4438,7 +4438,7 @@ $("checkoutForm").addEventListener(
     ) return;
 
     pendingOrder = {
-
+      requestId:(draftRequestId ??= crypto.randomUUID()),
       userId:currentUser.id,
 
       packageId:selectedPackage.id,
@@ -4500,9 +4500,10 @@ async function createOrder() {
 
   try {
 
-    const {data,error} =
-      await db.rpc("create_wolf_order",{
+    const {error} =
+      await db.rpc("wolf_create_order",{
 
+        p_request_id:request.requestId,
         p_package_id:request.packageId,
 
         p_player_id:request.playerId,
@@ -4513,7 +4514,7 @@ async function createOrder() {
 
     if (error) throw error;
 
-    createdId = data;
+    createdId = request.requestId;
 
     pendingOrder = null;
 
@@ -5046,7 +5047,7 @@ async function cancelOrder() {
   try {
 
     const {data,error} =
-      await db.rpc("cancel_wolf_order",{
+      await db.rpc("wolf_cancel_order",{
 
         p_order_id:id
 
@@ -5424,7 +5425,7 @@ function showAbout() {
     "WOLF Store — маҳсулоти дуюми " +
     "WOLF TECH.\n\n" +
 
-    "Версияи 0.0.6 Alpha.\n" +
+    "Версияи 0.0.7 Alpha.\n" +
 
     games.length + " бозӣ.\n" +
 
