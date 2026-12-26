@@ -176,6 +176,40 @@ h1, h2, h3, p {
 .preview-prices dt { color: var(--text); font-weight: bold; }
 .preview-prices dd { color: var(--light); font-size: 18px; font-weight: bold; margin: 0; }
 
+/* Free Fire price planner */
+#freeFirePreview { scroll-margin-top: 18px; }
+#ffPlanner {
+  display:grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr);
+  gap:18px; padding:18px; border:1px solid #28576c; border-radius:15px;
+  background:linear-gradient(112deg,#11283c,#101b31);
+  font-variant-numeric:tabular-nums;
+}
+#ffPlanner h3 { margin:0 0 12px; }
+.ff-switch, .ff-shortcuts { display:flex; gap:6px; margin:10px 0; }
+.ff-switch { border-radius:12px; background:var(--bg); padding:4px; }
+.ff-switch button,.ff-shortcuts button {
+  flex:1; color:var(--text); background:transparent; border-radius:9px;
+  font-size:14px; font-weight:600; padding:10px 4px; min-height:42px;
+}
+.ff-switch button[aria-pressed=true] { background:var(--primary); color:#083344; }
+.ff-shortcuts { margin-bottom:0; flex-wrap:wrap; }
+.ff-shortcuts button { border:1px solid #34556b; color:var(--light); min-width:60px; }
+.ff-shortcuts button:hover { background:#21485f; }
+#ffPrompt { display:block; margin:14px 0 7px; font-size:14px; }
+#ffInput[aria-invalid=true] { border-color:var(--danger); }
+.ff-estimate { display:flex; flex-direction:column; justify-content:center; gap:12px; min-width:0; }
+#ffResult { background:#091526; border-radius:12px; padding:16px; line-height:1.55; font-size:14px; overflow-wrap:anywhere; }
+#ffResult strong { display:block; font-size:24px; color:var(--light); }
+#ffResult b { display:block; font-size:17px; margin:0 0 8px; }
+#ffResult p { padding-top:9px; margin-top:9px; border-top:1px solid #264056; color:#99f6dc; }
+#ffResult .ff-warning { color:#fdba74; }
+#ffPlanner .small { color:#b1c3d6; }
+@media(max-width:720px){
+  #ffPlanner { grid-template-columns:minmax(0,1fr); gap:12px; padding:12px; }
+  .ff-switch button { font-size:13px; }
+  #ffResult { padding:12px; }
+}
+
 /* =================================
    2. САРЛАВҲА
 ================================= */
@@ -1567,7 +1601,7 @@ footer {
   </button>
 
   <p class="muted small">
-    WOLF Store 0.1.9
+    WOLF Store 0.2.0
   </p>
 
 </dialog>
@@ -1708,6 +1742,24 @@ footer {
   <section id="freeFirePreview" class="panel" aria-labelledby="freeFirePreviewTitle" hidden>
     <h2 id="freeFirePreviewTitle">💎 Нархномаи Free Fire</h2>
     <p class="notice">Ин бахш танҳо барои шиносоӣ аст. Барои ин бастаҳои намоишӣ фармоиш ва пардохт имкон надоранд.</p>
+    <section id="ffPlanner" hidden aria-labelledby="ffTitle">
+      <div>
+        <h3 id="ffTitle">Ҳисобкунаки алмос</h3>
+        <div class="ff-switch" role="group" aria-label="Тарзи ҳисоб">
+          <button type="button" id="ffByCount" aria-pressed="true">Аз рӯи алмос</button>
+          <button type="button" id="ffByBudget" aria-pressed="false">Аз рӯи маблағ</button>
+        </div>
+        <label id="ffPrompt" for="ffInput">Чанд алмос лозим аст?</label>
+        <input class="input" id="ffInput" type="text" inputmode="numeric" autocomplete="off"
+          maxlength="12" value="1020" aria-describedby="ffRule">
+        <div id="ffPresets" class="ff-shortcuts" role="group" aria-label="Мисолҳо"></div>
+      </div>
+      <div class="ff-estimate">
+        <div id="ffResult" role="status" aria-live="polite" aria-atomic="true"></div>
+        <p class="small" id="ffRule"></p>
+      </div>
+    </section>
+
     <h3 id="freeFireDiamondTitle" hidden>Алмосҳо</h3>
     <dl id="freeFirePreviewPrices" class="preview-prices"></dl>
     <div id="freeFireVouchers" hidden>
@@ -2606,7 +2658,7 @@ footer {
 
   <p>Маҳсулоти WOLF TECH</p>
 
-  <p>Версияи 0.1.9</p>
+  <p>Версияи 0.2.0</p>
 
   <p>Supabase • PostgreSQL • Auth • RLS</p>
 
@@ -3127,12 +3179,117 @@ function requireDatabase() {
 
 let catalogLoadVersion = 0;
 
+// Display-only planner. Prices in dirams, using only the current diamond preview.
+function ffParse(raw,budget) {
+  const s=raw.trim().replace(",",".");
+  if(!(budget ? /^\d+(?:\.\d{1,2})?$/ : /^\d+$/).test(s)) return 0;
+  const n=budget ? Math.round(Number(s)*100) : Number(s);
+  return n>0 && n<=(budget?100000:50000) ? n : 0;
+}
+function ffPlan(packs,limit,budget) {
+  // Best result for each smaller target or remaining budget. Prefer fewer
+  // packs when both cost and diamond count tie.
+  const cost=new Float64Array(limit+1), count=new Float64Array(limit+1);
+  const steps=new Uint32Array(limit+1), choice=new Int32Array(limit+1).fill(-1);
+  for(let i=1;i<=limit;i++){
+    if(!budget)cost[i]=Infinity;
+    for(let k=0;k<packs.length;k++){
+      const p=packs[k];
+      if(budget && p.cents>i)continue;
+      const prev=budget?i-p.cents:Math.max(0,i-p.amount);
+      const c=cost[prev]+p.cents, n=count[prev]+p.amount, len=steps[prev]+1;
+      const better=budget
+        ? n>count[i] || (n===count[i] && c<cost[i])
+        : c<cost[i] || (c===cost[i] && n>count[i]);
+      if(better || (n===count[i] && c===cost[i] && len<steps[i])){
+        cost[i]=c; count[i]=n; steps[i]=len; choice[i]=k;
+      }
+    }
+  }
+  const units=Array(packs.length).fill(0);
+  for(let i=limit; i>0 && choice[i]>=0;){
+    const k=choice[i]; units[k]++;
+    i-=budget?packs[k].cents:packs[k].amount;
+  }
+  return {count:count[limit],cents:cost[limit],units};
+}
+const ffCalculator=(()=>{
+  const input=$("ffInput"), result=$("ffResult"), presets=$("ffPresets");
+  const remembered=["1020","66"];
+  let budget=false,packs=[];
+  function update(){
+    result.replaceChildren();
+    input.removeAttribute("aria-invalid");
+    if(!packs.length)return;
+    const limit=ffParse(input.value,budget);
+    function line(tag,text,warning=false){
+      const el=document.createElement(tag);el.textContent=text;
+      if(warning)el.className="ff-warning";
+      result.append(el);
+    }
+    if(!limit){
+      if(input.value)input.setAttribute("aria-invalid","true");
+      line("span",budget?"Аз 0.01 то 1000 сомонӣ ворид кунед. Мисол: 66,50.":"Аз 1 то 50 000 алмос бо адади бутун ворид кунед.",true);
+      return;
+    }
+    const plan=ffPlan(packs,limit,budget);
+    if(!plan.count){
+      const min=packs.reduce((a,p)=>Math.min(a,p.cents),Infinity);
+      line("span","Маблағ намерасад. Бастаи арзонтарин "+money(min/100)+" аст.",true);
+      return;
+    }
+    const parts=[];
+    for(let k=packs.length-1;k>=0;k--){
+      if(plan.units[k])parts.push(plan.units[k]>1?plan.units[k]+" × "+packs[k].amount:String(packs[k].amount));
+    }
+    const diamonds=plan.count+" алмос", price=money(plan.cents/100);
+    line("strong",budget?diamonds:price);
+    line("b",budget?price:diamonds);
+    line("div","Бастаҳо — "+parts.join(" + "));
+    if(budget)line("p","Бақия — "+money((limit-plan.cents)/100));
+    else {
+      const extra=plan.count-limit;
+      line("p",extra?extra+" алмос аз миқдори дархостшуда зиёд.":"Миқдор дақиқ мувофиқ аст.");
+    }
+  }
+  function mode(next){
+    remembered[Number(budget)]=input.value;
+    budget=next;
+    $("ffByCount").setAttribute("aria-pressed",String(!budget));
+    $("ffByBudget").setAttribute("aria-pressed",String(budget));
+    $("ffPrompt").textContent=budget?"Чанд сомонӣ доред?":"Чанд алмос лозим аст?";
+    $("ffRule").textContent=(budget?"Бештарин алмос дар доираи маблағи Шумо.":"Арзонтарин роҳ барои гирифтани ҳадди ақал ҳамин миқдор.")+
+      " Ҳисоб бо нархҳои намоишӣ аст ва такрори бастаҳоро дар назар мегирад.";
+    input.inputMode=budget?"decimal":"numeric";
+    input.value=remembered[Number(budget)];
+    presets.replaceChildren();
+    for(const n of (budget?[25,66,100]:[500,1020,2000])){
+      const b=document.createElement("button");b.type="button";
+      b.textContent=n+(budget?" TJS":"");
+      b.onclick=()=>{input.value=String(n);update();};
+      presets.append(b);
+    }
+    update();
+  }
+  $("ffByCount").onclick=()=>mode(false);
+  $("ffByBudget").onclick=()=>mode(true);
+  input.addEventListener("input",update);
+  mode(false);
+  return rows=>{
+    packs=rows.map(p=>({amount:Number(p.amount),cents:Math.round(Number(p.price)*100)}))
+      .filter(p=>Number.isSafeInteger(p.amount)&&p.amount>0&&p.amount<=1e9&&Number.isSafeInteger(p.cents)&&p.cents>0&&p.cents<=1e9);
+    $("ffPlanner").hidden=!packs.length;
+    update();
+  };
+})();
+
 function renderFreeFirePreview(rows, extras=[]) {
   const panel = $("freeFirePreview");
   const diamonds = $("freeFirePreviewPrices");
   const vouchers = $("freeFireVoucherPrices");
   const levels = $("freeFireLevelPrices");
   panel.hidden = true;
+  ffCalculator([]);
   $("freeFireDiamondTitle").hidden = true;
   $("freeFireVouchers").hidden = true;
   $("freeFireLevelUp").hidden = true;
@@ -3147,6 +3304,7 @@ function renderFreeFirePreview(rows, extras=[]) {
   if (Array.isArray(rows) && !getPackages("freefire").length) {
     const valid=rows.filter(row => Number.isSafeInteger(Number(row.amount)) && Number(row.amount)>0 &&
       Number.isFinite(Number(row.price)) && Number(row.price)>0).sort((a,b)=>Number(a.amount)-Number(b.amount));
+    ffCalculator(valid);
     for(const row of valid) addCard(diamonds,Number(row.amount)+" алмос",money(row.price));
   }
   if (Array.isArray(extras)) {
@@ -3231,7 +3389,7 @@ async function loadCatalog() {
       "online",
       "Каталог аз сервер бор шуд • " +
       games.length + " бозӣ • " +
-      allPackages.length + " баста"
+      allPackages.length + " баста барои фурӯш"
     );
 
   } catch (error) {
@@ -5510,7 +5668,7 @@ function showAbout() {
     "WOLF Store — маҳсулоти дуюми " +
     "WOLF TECH.\n\n" +
 
-    "Версияи 0.1.9.\n" +
+    "Версияи 0.2.0.\n" +
 
     games.length + " бозӣ.\n" +
 
