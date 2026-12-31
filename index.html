@@ -1539,7 +1539,7 @@ footer {
 <div style="display:flex;gap:6px;flex-wrap:wrap;margin:14px 0">
 <button class="secondary" onclick="wsRefresh()">Навсозӣ</button><button class="secondary" onclick="wsExport()">Ҳисоботи CSV</button></div>
 <select class="input" aria-label="Бахши идоракунӣ" id="wsTab" onchange="document.getElementById('wsFind').value='';wsRender()">
-<option value="sales">Фармоишҳо • 500 охирин</option><option value="items">Нарх ва захираи фурӯш</option><option value="basePrices">Нархи намоишии бозиҳо</option><option value="extras">Free Fire • Ваучер ва Level Up</option><option value="new">Иловаи бозӣ ё баста</option><option value="clients">Муштариён • 500 охирин</option><option value="log">Амалҳо • 100 охирин</option></select>
+<option value="readiness">Омодагии пардохт ва таъминкунанда</option><option value="sales">Фармоишҳо • 500 охирин</option><option value="items">Нарх ва захираи фурӯш</option><option value="basePrices">Нархи намоишии бозиҳо</option><option value="extras">Free Fire • Ваучер ва Level Up</option><option value="new">Иловаи бозӣ ё баста</option><option value="clients">Муштариён • 500 охирин</option><option value="log">Амалҳо • 100 охирин</option></select>
 <input id="wsFind" type="search" class="input" style="margin:10px 0" placeholder="Ҷустуҷӯ…" aria-label="Ҷустуҷӯ дар панел" oninput="wsRender()">
 <p id="wsMsg" role="status"></p><div id="wsList"></div></dialog>
 <dialog id="menu"
@@ -1601,7 +1601,7 @@ footer {
   </button>
 
   <p class="muted small">
-    WOLF Store 0.2.0
+    WOLF Store 0.2.1
   </p>
 
 </dialog>
@@ -1742,6 +1742,7 @@ footer {
   <section id="freeFirePreview" class="panel" aria-labelledby="freeFirePreviewTitle" hidden>
     <h2 id="freeFirePreviewTitle">💎 Нархномаи Free Fire</h2>
     <p class="notice">Ин бахш танҳо барои шиносоӣ аст. Барои ин бастаҳои намоишӣ фармоиш ва пардохт имкон надоранд.</p>
+    <a class="secondary" style="display:inline-block;margin:8px 0;text-decoration:none" href="https://t.me/share/url?url=https%3A%2F%2Fwolf-store-d6m.pages.dev%2F%23ffPlanner&amp;text=WOLF%20Store%20%7C%20Free%20Fire%20-%20%D0%BD%D0%B0%D1%80%D1%85%D0%BD%D0%BE%D0%BC%D0%B0%D0%B8%20%D0%BD%D0%B0%D0%BC%D0%BE%D0%B8%D1%88%D3%A3" target="_blank" rel="noopener noreferrer">📤 Дар Telegram мубодила кунед</a>
     <section id="ffPlanner" hidden aria-labelledby="ffTitle">
       <div>
         <h3 id="ffTitle">Ҳисобкунаки алмос</h3>
@@ -2658,7 +2659,7 @@ footer {
 
   <p>Маҳсулоти WOLF TECH</p>
 
-  <p>Версияи 0.2.0</p>
+  <p>Версияи 0.2.1</p>
 
   <p>Supabase • PostgreSQL • Auth • RLS</p>
 
@@ -3178,6 +3179,19 @@ function requireDatabase() {
 ================================= */
 
 let catalogLoadVersion = 0;
+// Cold direct links may target an initially hidden preview. Scroll once when
+// catalog data makes it visible; do not move the normal homepage or later refreshes.
+const initialPreviewHash = ["#ffPlanner","#freeFirePreview"].includes(location.hash) ? location.hash : null;
+let initialPreviewPending = !!initialPreviewHash;
+function revealInitialPreview(panel) {
+  if (!initialPreviewPending || panel.hidden) return;
+  initialPreviewPending = false;
+  if(location.hash!==initialPreviewHash || activePage!=="homePage" || window.scrollY>30) return;
+  requestAnimationFrame(()=>{
+    if(!panel.hidden && location.hash===initialPreviewHash && activePage==="homePage" && window.scrollY<=30)
+      panel.scrollIntoView({behavior:"instant",block:"start"});
+  });
+}
 
 // Display-only planner. Prices in dirams, using only the current diamond preview.
 function ffParse(raw,budget) {
@@ -3319,6 +3333,7 @@ function renderFreeFirePreview(rows, extras=[]) {
   $("freeFireVouchers").hidden = !vouchers.childElementCount;
   $("freeFireLevelUp").hidden = !levels.childElementCount;
   panel.hidden = !(diamonds.childElementCount||vouchers.childElementCount||levels.childElementCount);
+  revealInitialPreview(panel);
 }
 function openFreeFire(){
   if(getPackages("freefire").length){selectGame("freefire");return;}
@@ -5668,7 +5683,7 @@ function showAbout() {
     "WOLF Store — маҳсулоти дуюми " +
     "WOLF TECH.\n\n" +
 
-    "Версияи 0.2.0.\n" +
+    "Версияи 0.2.1.\n" +
 
     games.length + " бозӣ.\n" +
 
@@ -5771,6 +5786,19 @@ function wsRender(){
   function submit(c,label,run){
     const b=node(c,"button",label,"primary");b.type="submit";
     c.onsubmit=e=>{e.preventDefault();run()};
+  }
+  if(tab==="readiness"){
+    const b=card("BOZIHO • таъминкунандаи алмос");
+    node(b,"p","31.12.2026: дархости реселлер сабт шудааст, дар баррасии BOZIHO. Калиди API ҳанӯз дар сервер танзим нашудааст.");
+    node(b,"p","Қадам: пас аз тасдиқ тахфиф, каталог ва баланси сомониро дар сервер санҷед. Калиди махфиро дар HTML ё Telegram нагузоред.");
+    const api=node(b,"a","Ҳуҷҷатҳои расмии API");api.href="https://boziho.tj/developers";api.target="_blank";api.rel="noopener noreferrer";
+    const p=card("Пардохти муштарӣ");
+    node(p,"p","Ҳамёни BOZIHO барои хариди яклухт аст, на барои қабули маблағи муштарии WOLF Store.");
+    node(p,"p","Пеш аз фаъол кардани фурӯш: шартномаи пардохт, комиссия, санҷиши пардохту бозгашт, тасдиқи фармоиш ва фоида.");
+    const t=card("Телефон ва Telegram");
+    node(t,"p","Барномаи вебро ба телефон насб кардан мумкин аст. Нархномаи Free Fire бо пайванди намоишӣ дар Telegram мубодила мешавад.");
+    node(t,"p","Telegram Mini App ва пардохти дохилии он ҳанӯз фаъол нашудаанд. Фурӯши рақамӣ дар Telegram тартиби пардохти худро дорад.");
+    return;
   }
   if(tab==="new"){
     const f=node(card("Бозии нав • ID-и рақамӣ"),"form");
