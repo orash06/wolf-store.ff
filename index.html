@@ -1601,7 +1601,7 @@ footer {
   </button>
 
   <p class="muted small">
-    WOLF Store 0.2.1
+    WOLF Store 0.2.2
   </p>
 
 </dialog>
@@ -2659,7 +2659,7 @@ footer {
 
   <p>Маҳсулоти WOLF TECH</p>
 
-  <p>Версияи 0.2.1</p>
+  <p>Версияи 0.2.2</p>
 
   <p>Supabase • PostgreSQL • Auth • RLS</p>
 
@@ -5683,7 +5683,7 @@ function showAbout() {
     "WOLF Store — маҳсулоти дуюми " +
     "WOLF TECH.\n\n" +
 
-    "Версияи 0.2.1.\n" +
+    "Версияи 0.2.2.\n" +
 
     games.length + " бозӣ.\n" +
 
@@ -5788,12 +5788,15 @@ function wsRender(){
     c.onsubmit=e=>{e.preventDefault();run()};
   }
   if(tab==="readiness"){
-    const b=card("BOZIHO • таъминкунандаи алмос");
-    node(b,"p","31.12.2026: дархости реселлер сабт шудааст, дар баррасии BOZIHO. Калиди API ҳанӯз дар сервер танзим нашудааст.");
-    node(b,"p","Қадам: пас аз тасдиқ тахфиф, каталог ва баланси сомониро дар сервер санҷед. Калиди махфиро дар HTML ё Telegram нагузоред.");
-    const api=node(b,"a","Ҳуҷҷатҳои расмии API");api.href="https://boziho.tj/developers";api.target="_blank";api.rel="noopener noreferrer";
+    const y=card("YuPay • таъминкунандаи асосии интихобшуда");
+    node(y,"p","31.12.2026: YuPay бо дархости мудир барои маржаи беҳтар интихоб шуд. Дастрасӣ ва калиди API ҳанӯз тасдиқ нашудаанд; фармоишҳои воқеӣ фаъол нестанд.");
+    node(y,"p","Қадам: баъди тасдиқи дастрасӣ, нархнома, асъор, баланс ва ҳуқуқи фурӯшро танҳо аз сервер санҷед. Калиди махфиро дар HTML ё Telegram нагузоред.");
+    const yu=node(y,"a","Ҳуҷҷатҳои расмии YuPay API");yu.href="https://reseller.yupay.uz/docs/reference";yu.target="_blank";yu.rel="noopener noreferrer";
+    const b=card("BOZIHO • таъминкунандаи эҳтиётӣ");
+    node(b,"p","Дархости реселлер дар баррасӣ аст. Тахфифи яклухт ва дастрасии API ҳанӯз тасдиқ нашудаанд.");
+    const api=node(b,"a","Ҳуҷҷатҳои расмии BOZIHO API");api.href="https://boziho.tj/developers";api.target="_blank";api.rel="noopener noreferrer";
     const p=card("Пардохти муштарӣ");
-    node(p,"p","Ҳамёни BOZIHO барои хариди яклухт аст, на барои қабули маблағи муштарии WOLF Store.");
+    node(p,"p","Балансҳои YuPay ва BOZIHO танҳо барои хариди яклухт мебошанд; кассаи муштарии WOLF Store ҷудост.");
     node(p,"p","Пеш аз фаъол кардани фурӯш: шартномаи пардохт, комиссия, санҷиши пардохту бозгашт, тасдиқи фармоиш ва фоида.");
     const t=card("Телефон ва Telegram");
     node(t,"p","Барномаи вебро ба телефон насб кардан мумкин аст. Нархномаи Free Fire бо пайванди намоишӣ дар Telegram мубодила мешавад.");
